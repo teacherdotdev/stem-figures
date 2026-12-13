@@ -41,14 +41,16 @@ export const sideOf = (u: Vertex, v: Vertex): Side => SIDES.find((s) => s.includ
  * @param given  angles in degrees (A, B, C) and lengths (AB, BC, CA); null when not given
  * @param options
  *   other: in the ambiguous case (two sides and an angle not between them), draw the second triangle
+ *   names: the vertices' names, for the messages
+ *   partName: what the messages call a side or an angle, in place of the names; a message can start with it as it is
  */
 export function solveTriangle(
   given: Record<Part, number | null>,
-  { other = false, names = {} }: { other?: boolean; names?: Partial<Record<Vertex, string>> } = {},
+  { other = false, names = {}, partName }: { other?: boolean; names?: Partial<Record<Vertex, string>>; partName?: (part: Part) => string } = {},
 ): Solved | Unsolved {
   const n = (v: Vertex) => names[v] || v
-  const sideName = (s: Side) => `${n(s[0] as Vertex)}${n(s[1] as Vertex)}`
-  const angleName = (v: Vertex) => `∠${n(v)}`
+  const sideName = (s: Side) => partName?.(s) ?? `${n(s[0] as Vertex)}${n(s[1] as Vertex)}`
+  const angleName = (v: Vertex) => partName?.(v) ?? `∠${n(v)}`
   const fail = (problem: string, field: Part | null = null): Unsolved => ({ problem, field })
 
   for (const v of ANGLES) {
@@ -137,6 +139,31 @@ export function solveTriangle(
   }
 
   return { angles, sides: lengths, sized, ambiguous, problem: null }
+}
+
+/** What a box that is locked by fixedParts says about itself. */
+export const LOCKED_NOTE = 'Worked out from the others. Clear one of them to type this.'
+
+/**
+ * The measures not given that the given ones already fix, so typing one would
+ * over-specify the triangle: the third angle once two are given, and every
+ * other part once three measures pin down a single triangle (SSS, SAS, ASA,
+ * AAS, or SSA when it has only one answer). Two possible triangles (SSA), no
+ * triangle at all (SSA that can't close) or fewer than three measures fix
+ * nothing beyond the angle sum. Three angles fix a shape but no size, so no side.
+ */
+export function fixedParts(given: Record<Part, number | null>): Part[] {
+  const angs = ANGLES.filter((v) => given[v] != null)
+  const sides = SIDES.filter((s) => given[s] != null)
+  const open = [...ANGLES, ...SIDES].filter((k) => given[k] == null)
+  let whole = sides.length === 3 || (angs.length >= 2 && sides.length >= 1)
+  if (!whole && angs.length === 1 && sides.length === 2) {
+    const ssa = given[OPPOSITE[angs[0]]] != null
+    const solved = ssa ? solveTriangle(given) : null
+    whole = !ssa || (!solved!.problem && !(solved as Solved).ambiguous)
+  }
+  if (whole) return open
+  return angs.length >= 2 ? open.filter((k) => ANGLES.includes(k as Vertex)) : []
 }
 
 /** Angles from three sides, by the law of cosines. */

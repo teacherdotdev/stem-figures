@@ -126,6 +126,59 @@ export const EXAMPLES: Example[] = [
       },
     },
   ]),
+  ...examplesOf('polar-graph', [
+    {
+      slug: 'limacon-r-1-plus-2cos-theta-with-graph-of-r-against-theta',
+      title: 'Limaçon r = 1 + 2cos θ with its graph of r against θ',
+      alt: 'A polar grid with rings 1 to 3 and the limaçon r = 1 + 2cos θ with its inner loop, beside a graph of r against θ from 0 to 2π',
+      caption:
+        'A polar grid with three rings and spokes every π/12, angles written every π/6, and the limaçon r = 1 + 2cos θ drawn in blue: a big loop reaching 3 along the polar axis and a small inner loop inside it. Beside it, the same curve is graphed with θ across from 0 to 2π and r up from −3 to 3, so students can see the inner loop is where r is negative, between 2π/3 and 4π/3.',
+      settings: { rings: 3, rGraph: 'beside', equations: [{ text: 'r=1+2cos(theta)', color: 'blue' }] },
+    },
+    {
+      slug: 'blank-polar-graph-paper-radians-and-degrees',
+      title: 'Blank polar graph paper in radians and degrees',
+      alt: 'A blank polar grid with five numbered rings and spokes every 15°, labeled every 30° in both radians and degrees',
+      caption:
+        'A blank polar grid with five rings numbered 1 to 5 along the polar axis and spokes every π/12. Every second spoke is labeled twice, in radians and in degrees, from 0 and 0° round to 11π/6 and 330°. Students can plot points or sketch curves on it.',
+      settings: { unit: 'both' },
+    },
+    {
+      slug: 'plotting-polar-points-in-degrees-with-negative-r',
+      title: 'Plotting polar points in degrees, with a negative r',
+      alt: 'A polar grid in degrees with rings 1 to 4 and four labeled points, A(3, 60°), B(−2, 30°), C(4, 225°) and D(1, 300°); B has a dashed line toward 30° and a solid line back through the pole to where it is plotted',
+      caption:
+        'A polar grid with four rings and spokes every 15°, labeled every 30° in degrees, with points A(3, 60°), C(4, 225°) and D(1, 300°) in black. Point B(−2, 30°) is drawn in blue with a dashed line out toward 30° and a solid line from the pole the other way, to where a negative r puts it, at 210°. An arc marks its angle of 30°.',
+      settings: {
+        unit: 'degrees', rings: 4,
+        equations: [{ text: 'A(3,60),C(4,225),D(1,300)' }, { text: 'B(-2,30)', color: 'blue', guide: 'polar' }],
+      },
+    },
+    {
+      slug: 'rose-curve-r-4cos-3theta-three-petals',
+      title: 'Rose curve r = 4cos 3θ with three petals',
+      alt: 'A polar grid with rings 1 to 4 and the three-petal rose r = 4cos 3θ, each petal reaching ring 4',
+      caption:
+        'A polar grid with four rings and angles written at 0, π/2, π and 3π/2 only, with the rose r = 4cos 3θ drawn in red. Its three petals each reach ring 4, one along the polar axis and the others at 2π/3 and 4π/3. The curve is traced once, from θ = 0 to π, since from π to 2π it would go over the same petals again.',
+      settings: { rings: 4, angleLabels: 'axes', equations: [{ text: 'r=4cos(3theta)', color: 'red' }] },
+    },
+    {
+      slug: 'lemniscate-r-squared-9cos-2theta',
+      title: 'Lemniscate r² = 9cos 2θ',
+      alt: 'A polar grid with rings 1 to 3 numbered up the π/2 axis and the figure-eight lemniscate r² = 9cos 2θ, its two loops meeting at the pole',
+      caption:
+        'A polar grid with three rings, numbered up the π/2 axis so the numbers stay clear of the curve, and the lemniscate r² = 9cos 2θ in black. Its two loops reach ring 3 along the polar axis and meet at the pole. There is no curve between π/4 and 3π/4, or between 5π/4 and 7π/4, where 9cos 2θ is negative.',
+      settings: { rings: 3, ringSide: 'up', equations: [{ text: 'r^2=9cos(2theta)' }] },
+    },
+    {
+      slug: 'converting-polar-to-rectangular-coordinates-right-triangle',
+      title: 'Converting polar to rectangular coordinates: the right triangle',
+      alt: 'A polar grid with the point P(4, π/6), a line r from the pole to it, an arc for θ, and the right triangle down to the polar axis with legs x and y',
+      caption:
+        'A polar grid with six rings and spokes every π/12, with the point P(4, π/6) labeled with its coordinates. A line r runs from the pole to P, an arc marks θ, and a right triangle drops from P to the polar axis, its legs marked x along the axis and y straight up, with a right-angle mark. Students use it to see why x = r cos θ and y = r sin θ.',
+      settings: { rings: 6, equations: [{ text: 'P(4,pi/6)', names: 'coords', guide: 'triangle' }] },
+    },
+  ]),
 
   ...examplesOf('number-line', [
     {
@@ -170,6 +223,97 @@ export const EXAMPLES: Example[] = [
     },
   ]),
 
+  ...examplesOf('double-number-line', [
+    {
+      slug: 'double-number-line-for-a-recipe-ratio',
+      title: 'Double number line for a recipe ratio',
+      alt: 'A double number line with flour (cups) numbered 0, 2, 4, 6, 8 above milk (cups) numbered 0, 3, 6, 9, 12, with a dashed blue line linking 8 and 12',
+      caption:
+        'A double number line for a recipe that uses 2 cups of flour for every 3 cups of milk. The flour line counts 0, 2, 4, 6, 8 and the milk line under it counts 0, 3, 6, 9, 12, with the ticks lined up, and a dashed line links 8 cups of flour to 12 cups of milk. Each pair lined up is an equivalent ratio.',
+      settings: {
+        lines: [{ label: 'flour (cups)', start: '0', step: '2' }, { label: 'milk (cups)', start: '0', step: '3' }],
+        marked: [4],
+      },
+    },
+    {
+      slug: 'double-number-line-with-blanks-for-equivalent-ratios',
+      title: 'Double number line with blanks for equivalent ratios',
+      alt: 'A double number line of blue paint (cups) over yellow paint (cups) in 5 equal parts, with 0, 3 and 6 cups of blue and 0, 5 and 15 cups of yellow given and four blank boxes to fill in',
+      caption:
+        'A double number line for a paint mixture of 3 cups of blue to 5 cups of yellow, split into 5 equal parts. Some numbers are given (0, 3 and 6 on the blue line; 0, 5 and 15 on the yellow line) and four are blank boxes for students to fill in, with one tick left bare. Students use the given pairs to find the missing equivalent ratios.',
+      settings: {
+        lines: [
+          { label: 'blue paint (cups)', start: '0', step: '3', shows: 'nnnbxb' },
+          { label: 'yellow paint (cups)', start: '0', step: '5', shows: 'nnbnbx' },
+        ],
+        intervals: 5,
+      },
+    },
+    {
+      slug: 'double-number-line-for-a-unit-rate',
+      title: 'Double number line for a unit rate: the cost of one ticket',
+      alt: 'A double number line of cost ($) over tickets from 0 to 5, with 4 tickets costing $28, and a blank box over 1 ticket circled in blue',
+      caption:
+        'A double number line for finding a unit price: 4 tickets cost $28. The tickets line counts 0 to 5, and the cost line shows only $0 and $28, with a blank box over 1 ticket. A blue ring marks the pair for 1 ticket, the unit rate students find.',
+      settings: {
+        lines: [
+          { label: 'cost ($)', start: '0', step: '7', format: 'money', shows: 'nbxxnx' },
+          { label: 'tickets', start: '0', step: '1' },
+        ],
+        intervals: 5,
+        marked: [1],
+        markStyle: 'ring',
+      },
+    },
+    {
+      slug: 'percent-double-number-line-find-20-percent',
+      title: 'Percent double number line: find 20% of 20',
+      alt: 'A double number line with percent from 0% to 100% in 5 equal parts over pages, with 0% and 0, 20% and a blank box, and 100% and 20 given, and a dashed line linking 20% to the blank',
+      caption:
+        'A percent double number line split into 5 equal parts, with percent on top and pages underneath. Only 0% = 0 and 100% = 20 pages are given; under 20% is a blank box, linked to it by a dashed line, and the ticks between are left bare. Students find 20% of 20.',
+      settings: {
+        lines: [
+          { label: 'percent', start: '0', step: '20', format: 'percent', shows: 'nnxxxn' },
+          { label: 'pages', start: '0', step: '4', shows: 'nbxxxn' },
+        ],
+        intervals: 5,
+        marked: [1],
+      },
+    },
+    {
+      slug: 'percent-double-number-line-past-100-percent-find-the-whole',
+      title: 'Percent past 100%: find the whole',
+      alt: 'A double number line with percent counting by 10% to 140% over cost ($), with only 0%, 100% and 140% written on top and $0, a question mark and $28 underneath, and the 100% pair circled in blue',
+      caption:
+        'A double number line for finding the whole when a part is more than 100%: 140% is $28. The percent line has 14 equal parts counting by 10%, but only 0%, 100% and 140% are written. Under 100% is a ?, ringed in blue, for students to find the whole ($20).',
+      settings: {
+        lines: [
+          { label: 'percent', start: '0', step: '10', format: 'percent', shows: 'nxxxxxxxxxnxxxn' },
+          { label: 'cost ($)', start: '0', step: '2', format: 'money', shows: 'nxxxxxxxxxqxxxn' },
+        ],
+        intervals: 14,
+        marked: [10],
+        markStyle: 'ring',
+      },
+    },
+    {
+      slug: 'fraction-decimal-and-percent-number-lines',
+      title: 'Fraction, decimal and percent number lines',
+      alt: 'Three number lines from 0 to 1 in quarters, labeled fraction, decimal and percent, with some numbers left as blank boxes and the column under 3/4 circled',
+      caption:
+        'Three lined-up number lines from 0 to 1 in quarters: fractions on top, decimals in the middle and percents at the bottom. A few numbers are blank boxes for students to fill in, and a ring marks the column under 3/4, where they write 0.75 and 75%.',
+      settings: {
+        lines: [
+          { label: 'fraction', start: '0', step: '1/4', shows: 'nnbnn' },
+          { label: 'decimal', start: '0', step: '0.25', shows: 'nbnbn' },
+          { label: 'percent', start: '0', step: '25', format: 'percent', shows: 'nnnbn' },
+        ],
+        marked: [3],
+        markStyle: 'ring',
+      },
+    },
+  ]),
+
   ...examplesOf('triangle', [
     {
       slug: 'right-triangle-legs-3-and-4-hypotenuse-x',
@@ -210,6 +354,163 @@ export const EXAMPLES: Example[] = [
       caption:
         'An isosceles triangle ABC with base AB labeled 10 and its two equal sides, CA and BC, each labeled 13 and marked with a congruence tick. A dashed height runs from C down to the middle of AB, labeled h, with a right-angle square where it meets the base. Students find h, then the area.',
       settings: { A: '', B: '', AB: '10', BC: '13', CA: '13', BCLabel: 'auto', BCTicks: 1, CATicks: 1, hC: true, hCLabel: 'text', hCText: 'h' },
+    },
+  ]),
+
+  ...examplesOf('congruent-triangles', [
+    {
+      slug: 'sas-congruent-triangles-one-flipped',
+      title: 'SAS congruent triangles, one a mirror image',
+      alt: 'Two separate triangles, ABC and DEF, the second a mirror image of the first, with one tick on AB and DE, two ticks on CA and FD, and one arc at angles A and D',
+      caption:
+        'Two separate congruent triangles, ABC and DEF, where DEF is a mirror image of ABC. Sides AB and DE have one tick, sides CA and FD have two ticks, and the angles between them, ∠A and ∠D, have one arc each. Students name the shortcut (SAS) and write the congruence statement, matching parts by their marks rather than by where they sit.',
+      settings: {},
+    },
+    {
+      slug: 'kite-with-a-shared-side-sss',
+      title: 'Kite split by a shared side, for SSS and the reflexive property',
+      alt: 'A kite ABCD with diagonal AC drawn, making triangles ABC and ADC; AB and AD have one tick, CB and CD have two ticks, and AC is unmarked',
+      caption:
+        'A kite ABCD cut by its diagonal AC into triangles ABC and ADC. AB and AD are marked with one tick, BC and DC with two ticks, and the shared side AC is left unmarked so students give it by the reflexive property and prove the triangles congruent by SSS.',
+      settings: { layout: 'shared', a1: '', s12: '5', s23: '6', s31: '9', shortcut: 'SSS', copyFlip: false },
+    },
+    {
+      slug: 'vertical-angles-bowtie-sas',
+      title: 'Bowtie triangles at vertical angles, for SAS',
+      alt: 'Triangles ABC and EDC meeting at C, where segments AE and BD cross; AC and EC have two ticks, BC and DC one tick, and the vertical angles at C one arc each',
+      caption:
+        'Two triangles, ABC and EDC, meeting at C where segments AE and BD cross, so C is the midpoint of both: AC and EC have two ticks and BC and DC one tick. The vertical angles at C are marked with one arc each. Students prove the triangles congruent by SAS.',
+      settings: { layout: 'vertical', a1: '', s12: '', a3: '55', s23: '5', s31: '6', copyFlip: false, free: true },
+    },
+    {
+      slug: 'overlapping-triangles-sharing-an-angle',
+      title: 'Overlapping triangles sharing an angle',
+      alt: 'Triangles ABD and ACE overlapping, with E on AB and D on AC; AE and AD have two ticks, EB and DC one tick, and the shared angle A one arc',
+      caption:
+        'Two overlapping triangles, ABD and ACE, sharing the angle at A, with E on AB and D on AC, and BD and CE crossing. AE and AD have two ticks and EB and DC one tick, so AB and AC are equal too, and the shared angle A has an arc. Students prove the triangles congruent by SAS.',
+      settings: { layout: 'overlap', a1: '40', s12: '9', s31: '5', copyFlip: false, free: true },
+    },
+    {
+      slug: 'hl-right-triangles-one-turned',
+      title: 'Right triangles for HL (hypotenuse-leg), one turned',
+      alt: 'Right triangles ABC and DEF with right-angle squares at C and F, the second turned a quarter turn; legs BC and EF have one tick and hypotenuses AB and DE two ticks',
+      caption:
+        'Two right triangles, ABC and DEF, with right-angle squares at C and F, the second turned a quarter turn so the right angles sit in different corners. The legs BC and EF have one tick and the hypotenuses AB and DE two ticks. Students prove the triangles congruent by HL.',
+      settings: { layout: 'right', a1: '', a3: '90', s12: '10', s31: '6', shortcut: 'HL', copyFlip: false, copyTurn: 90 },
+    },
+    {
+      slug: 'cpctc-solve-for-x-with-matching-sides',
+      title: 'CPCTC: solve for x from matching sides',
+      alt: 'Triangles ABC and DEF, the second turned upside down, marked for SAS, with AB labeled 2x + 4, DE labeled 3x − 1, CA and FD labeled 10 and angles A and D labeled 50°',
+      caption:
+        'Two congruent triangles, ABC and DEF, the second turned upside down, marked for SAS. The matching sides AB and DE are labeled 2x + 4 and 3x − 1; CA and FD are both 10 and ∠A and ∠D are both 50°. Students set the matching sides equal to find x.',
+      settings: {
+        s12: '14', s31: '10', copyFlip: false, copyTurn: 180,
+        S12Label1: 'text', S12Text1: '2x+4', S12Label2: 'text', S12Text2: '3x-1',
+        S31Label1: 'measure', S31Label2: 'measure', A1Label1: 'measure', A1Label2: 'measure',
+      },
+    },
+  ]),
+
+  ...examplesOf('triangle-centers', [
+    {
+      slug: 'circumcenter-perpendicular-bisectors-circumscribed-circle-solve-for-x',
+      title: 'Circumcenter with perpendicular bisectors: solve for x',
+      alt: 'Triangle ABC with its perpendicular bisectors meeting at P inside it, right-angle squares and tick marks at the midpoints D, E and F, a circle through A, B and C, and dashed segments PA labeled 4x − 8 and PB labeled 3x + 2',
+      caption:
+        'An acute triangle ABC with the perpendicular bisector of each side drawn through its midpoint, D on BC, E on CA and F on AB, with a right-angle square and one, two or three ticks on the halves of each side. They meet at the circumcenter P, inside the triangle, with the circle through all three corners around it. Dashed segments run from P to each corner; PA is labeled 4x − 8 and PB 3x + 2, so students set them equal.',
+      settings: { spokes: true, circle: true, cALabel: 'text', cAText: '4x-8', cBLabel: 'text', cBText: '3x+2' },
+    },
+    {
+      slug: 'incenter-angle-bisectors-distance-to-the-sides',
+      title: 'Incenter: equal distances to the sides',
+      alt: 'Triangle ABC with its angle bisectors meeting at I, matching arcs on the halves of each angle, and dashed segments from I meeting the sides at right angles at D, E and F; IF is labeled 5x − 1 and IE 2x + 11',
+      caption:
+        'A triangle ABC with the bisector of each angle drawn from its corner to the incenter I, and matching arcs on the two halves of each angle: one at A, two at B and three at C. Dashed segments run from I to each side, meeting it at right angles at D, E and F. IF is labeled 5x − 1 and IE 2x + 11; the incenter is the same distance from every side, so they are equal.',
+      settings: { center: 'incenter', reach: 'center', spokes: true, oABLabel: 'text', oABText: '5x-1', oCALabel: 'text', oCAText: '2x+11' },
+    },
+    {
+      slug: 'centroid-medians-2-to-1-ratio',
+      title: 'Centroid and medians: the 2 to 1 ratio',
+      alt: 'Triangle ABC with its three medians meeting at G, tick marks at the midpoints D, E and F, and the median from A split into AG labeled 3x + 8 and GD labeled x + 6',
+      caption:
+        'A triangle ABC with each median drawn from a corner to the midpoint of the side across, D on BC, E on CA and F on AB, with matching ticks on the halves of each side. The medians meet at the centroid G. On the median from A, AG is labeled 3x + 8 and GD x + 6; AG is twice GD, so 3x + 8 = 2(x + 6).',
+      settings: { center: 'centroid', cALabel: 'text', cAText: '3x+8', oBCLabel: 'text', oBCText: 'x+6' },
+    },
+    {
+      slug: 'orthocenter-outside-an-obtuse-triangle',
+      title: 'Orthocenter outside an obtuse triangle',
+      alt: 'Obtuse triangle ABC with its obtuse angle at C; the altitudes from A and B land on the sides run on in dashes at D and E, the altitude from C lands on AB at F, and all three run on in dashes to meet at H above C',
+      caption:
+        'An obtuse triangle ABC with ∠A = 30° and ∠B = 35°, so ∠C is 115°. The altitudes from A and B land outside the triangle, on BC and CA run on in dashes, at D and E; the altitude from C lands on AB at F. Each has a right-angle square at its foot, and all three run on in dashes to meet at the orthocenter H, outside the triangle beyond C.',
+      settings: { center: 'orthocenter', A: '30', B: '35' },
+    },
+    {
+      slug: 'midsegment-theorem-solve-for-x',
+      title: 'Midsegment theorem: solve for x',
+      alt: 'Triangle ABC with midsegment ED joining the midpoints of CA and BC, tick marks on the halves of those sides, parallel arrows on ED and AB, ED labeled x + 6 and AB labeled 3x − 2',
+      caption:
+        'A triangle ABC with the midsegment from E, the midpoint of CA, to D, the midpoint of BC, with ticks on the halves of both sides. Parallel arrows on ED and AB show they are parallel. ED is labeled x + 6 and AB 3x − 2; the midsegment is half the side, so 2(x + 6) = 3x − 2.',
+      settings: { center: 'midsegment', mABLabel: 'text', mABText: 'x+6', ABLabel: 'text', ABText: '3x-2' },
+    },
+    {
+      slug: 'circumcenter-of-a-right-triangle-on-the-hypotenuse',
+      title: 'Circumcenter of a right triangle, on the hypotenuse',
+      alt: 'Right triangle ABC with the right angle at B, the perpendicular bisectors of AB and BC running from their midpoints F and D to P, the middle of the hypotenuse CA, and the circle through A, B and C centered at P',
+      caption:
+        'A right triangle ABC with legs AB = 6 and BC = 8 and the right angle at B. The perpendicular bisectors of the legs run from their midpoints, F and D, to the circumcenter P, which sits at the middle of the hypotenuse CA. The circle through all three corners has CA as its diameter.',
+      settings: { center: 'circumcenter', A: '', B: '90', AB: '6', BC: '8', reach: 'center', circle: true },
+    },
+  ]),
+
+  ...examplesOf('similar-figures', [
+    {
+      slug: 'similar-triangles-scale-factor-3-2-find-x',
+      title: 'Similar triangles at scale factor 3/2: find x',
+      alt: 'Triangle ABC with sides 6, 4 and 5 beside a reflected copy DEF with sides 9, 6 and x, matching angles marked with one and two arcs',
+      caption:
+        'Two similar triangles drawn to scale, ABC with sides AB = 6, BC = 4 and CA = 5, and a copy DEF one and a half times its size, reflected so it faces the other way. The copy’s sides DE and EF are labeled 9 and 6, and FD is labeled x. Angles A and D have one arc and angles B and E two, so students can match the corresponding parts.',
+      settings: { copyFlip: true },
+    },
+    {
+      slug: 'nested-triangles-parallel-line-find-x',
+      title: 'Nested triangles with a line parallel to one side',
+      alt: 'Triangle ADE with B on AD and C on AE, BC parallel to DE with arrows, AB labeled 6, BD labeled 3, BC labeled 7 and DE labeled x',
+      caption:
+        'A triangle ADE cut by segment BC, parallel to DE, with a parallel arrow on each. Side AD is split at B into AB = 6 and BD = 3, BC is 7 and DE is labeled x. Students use the triangle proportionality theorem, or similar triangles ABC and ADE, to find x, and have to take care that DE goes with the whole side AD, not with BD.',
+      settings: { layout: 'nested' },
+    },
+    {
+      slug: 'bowtie-similar-triangles-vertical-angles',
+      title: 'Bowtie triangles between parallel sides',
+      alt: 'Two triangles meeting at A, BC at the bottom labeled 4 and DE at the top labeled x, both with parallel arrows, AB labeled 6 and AD labeled 9, vertical angles at A marked with arcs',
+      caption:
+        'An hourglass of two triangles that meet at point A, with BC at the bottom and DE at the top marked parallel. AB is 6 and AD, on the same line through A, is 9; BC is 4 and DE is labeled x. The vertical angles at A each have one arc, so students can argue AA similarity before solving for x.',
+      settings: { layout: 'bowtie' },
+    },
+    {
+      slug: 'altitude-to-the-hypotenuse-geometric-mean',
+      title: 'Altitude to the hypotenuse: the geometric mean',
+      alt: 'Right triangle ABC with the right angle at C and altitude CD to the hypotenuse AB, AD labeled 4, DB labeled 9 and CD labeled x, with right-angle squares at C and D',
+      caption:
+        'A right triangle ABC with its hypotenuse AB along the bottom and the altitude from C meeting it at D, with right-angle squares at C and at D. The hypotenuse is split into AD = 4 and DB = 9, and the altitude CD is labeled x. The three triangles are similar, so x is the geometric mean of 4 and 9.',
+      settings: { layout: 'altitude' },
+    },
+    {
+      slug: 'shadow-problem-indirect-measurement',
+      title: 'Shadow problem: how tall is the second object?',
+      alt: 'Two upright segments on a ground line, the first 6 ft tall with a 4 ft shadow and the second labeled x with a 20 ft shadow, dashed parallel sun rays and equal angle arcs at the shadow tips',
+      caption:
+        'Indirect measurement drawn as plain geometry: a ground line with two upright segments, each with a right-angle square at its foot. The first is 6 ft tall and casts a 4 ft shadow; the second casts a 20 ft shadow and its height is labeled x. Dashed sun rays from each top to the end of its shadow are parallel, and the equal angles they make with the ground are marked with arcs.',
+      settings: { layout: 'shadow' },
+    },
+    {
+      slug: 'similar-rectangles-not-drawn-to-scale-expression',
+      title: 'Similar rectangles not drawn to scale, with 2x + 3',
+      alt: 'Rectangle ABCD 10 by 6 beside a larger rectangle EFGH with EF labeled 30 and FG labeled 2x + 3, and the note Not drawn to scale',
+      caption:
+        'Two similar rectangles side by side: ABCD with AB = 10 and BC = 6, and a copy EFGH three times its size with EF = 30 and FG labeled 2x + 3. The copy is drawn only twice as big, with Not drawn to scale written under the figure. Students set up a proportion and solve for x.',
+      settings: { shape: 'rectangle', k: '3', toScale: false, QRText: '2x+3' },
     },
   ]),
 
@@ -415,6 +716,49 @@ export const EXAMPLES: Example[] = [
       caption:
         'A rectangular prism with its length labeled 12 ft and its width 4 ft, and its height labeled x. Give students the volume and ask for x.',
       settings: { length: '12', width: '4', height: '5', heightLabel: 'text', heightText: 'x', unit: 'ft' },
+    },
+  ]),
+
+  ...examplesOf('unit-cubes', [
+    {
+      slug: 'rectangular-prism-of-unit-cubes-5-by-3-by-4',
+      title: 'Rectangular prism of unit cubes, 5 by 3 by 4',
+      alt: 'A rectangular prism built of unit cubes, 5 cubes long, 3 wide and 4 high, with the rows along each edge tinted blue and labeled 5 cubes, 3 cubes and 4 cubes',
+      caption:
+        'A box built of unit cubes, 5 cubes along the front, 3 going back and 4 high. The row along the front, the row going back on the right and the column up the front left are tinted blue and labeled 5 cubes, 3 cubes and 4 cubes, so students can count them and multiply to find the volume.',
+      settings: { length: 5, height: 4, highlight: true },
+    },
+    {
+      slug: 'box-with-a-bottom-layer-and-a-column-of-unit-cubes',
+      title: 'Box with a bottom layer and a column of unit cubes',
+      alt: 'An open box 4 cubes long, 3 wide and 5 high, with its bottom layer of 12 cubes filled and a blue column of cubes up the front left corner, labeled 4 cubes, 3 cubes and 5 cubes',
+      caption:
+        'The outline of a box, its back edges dashed, with only the bottom layer of unit cubes filled in and one column of cubes up the front left corner to show the height. The edges are labeled 4 cubes, 3 cubes and 5 cubes. Ask how many cubes fill the box, or how many more are needed.',
+      settings: { height: 5, fill: 'layers', highlight: true },
+    },
+    {
+      slug: 'box-with-unit-cubes-along-its-length-width-and-height',
+      title: 'Box with unit cubes along its length, width and height',
+      alt: 'The outline of a box with one row of cubes along its length, 6 cubes, its width, 3 cubes, and its height, 4 cubes, tinted blue',
+      caption:
+        'The outline of a box, its back edges dashed, with a single row of unit cubes along the front bottom edge, the bottom edge going back on the right and up the front left corner: 6, 3 and 4 cubes. Students picture the rest of the cubes and work out how many fill the box.',
+      settings: { length: 6, height: 4, fill: 'edges', highlight: true },
+    },
+    {
+      slug: 'rectangular-prism-of-centimeter-cubes-labeled-in-cm',
+      title: 'Rectangular prism of centimeter cubes labeled in cm',
+      alt: 'A rectangular prism built of 1 cm cubes, labeled 4 cm, 2 cm and 3 cm',
+      caption:
+        'A box built of unit cubes with its edges labeled as lengths instead of counts: 4 cm along the front, 2 cm going back and 3 cm high. Use it to connect counting cubes to multiplying length, width and height, with the volume in cubic centimeters.',
+      settings: { width: 2, labels: 'length' },
+    },
+    {
+      slug: 'box-with-two-layers-of-cubes-and-a-missing-height',
+      title: 'Box with two layers of cubes and a missing height',
+      alt: 'An open box 5 cubes long and 4 wide with two layers of cubes filled, its height labeled with a blank line',
+      caption:
+        'The outline of a box, 5 cubes long and 4 wide, with its bottom two layers of unit cubes filled and no column, and a blank line for its height. Tell students how many cubes fill the box and ask for the height.',
+      settings: { length: 5, width: 4, fill: 'layers', layers: 2, column: false, blank: 'height' },
     },
   ]),
 
@@ -2057,6 +2401,58 @@ export const EXAMPLES: Example[] = [
       settings: { system: 'imperial', imperialMarks: '4', start: 1, length: 2.5 },
     },
   ]),
+  ...examplesOf('protractor', [
+    {
+      slug: 'measuring-an-angle-with-a-protractor',
+      title: 'Measuring an angle with a protractor from the right-hand 0',
+      alt: 'A 180° protractor with two scales laid over an angle, its center on the vertex and its first ray on the right-hand 0, with an arc in the angle',
+      caption:
+        'A 180° protractor marked every degree and numbered every 10° on two scales, with its center on the vertex of an angle. The first ray lies along the right-hand 0 and the second crosses the inner scale at 65°, with both rays running past the edge. An arc marks the angle to measure.',
+      settings: { angle: 65 },
+    },
+    {
+      slug: 'protractor-inner-or-outer-scale-angle-opening-left',
+      title: 'Inner or outer scale? An angle opening to the left',
+      alt: 'A two-scale protractor over an angle x whose first ray lies on the left-hand 0, so it reads 130° on the outer scale and 50° on the inner scale',
+      caption:
+        'An angle x with its first ray on the protractor’s left-hand 0, so it opens to the left. Read on the outer scale, which counts from that 0, it is 130°; the inner scale shows 50° where the second ray crosses it, the classic wrong reading. Ask whether x is acute or obtuse before measuring.',
+      settings: { angle: 130, start: 'left', label: 'text' },
+    },
+    {
+      slug: 'measuring-an-angle-when-neither-ray-is-on-zero',
+      title: 'Measuring an angle when neither ray is on 0',
+      alt: 'A protractor over an angle y whose rays cross the inner scale at 30° and 105°',
+      caption:
+        'An angle y with neither ray on 0: one crosses the inner scale at 30° and the other at 105°. Students read both and subtract, 105° − 30° = 75°, the same way as measuring with a ruler that doesn’t start at 0.',
+      settings: { angle: 75, start: 'any', from: 30, label: 'text', text1: 'y' },
+    },
+    {
+      slug: 'beginner-protractor-with-one-scale-and-5-degree-marks',
+      title: 'Beginner protractor: one scale with 5° marks',
+      alt: 'A protractor with one row of numbers every 10° and marks every 5°, over a 120° angle from the right-hand 0',
+      caption:
+        'An easier protractor for a first lesson: one row of numbers, counting from 0 on the right every 10°, and marks every 5° with no 1° marks. The angle opens from the right-hand 0 and its second ray lands on 120°, a mark students can read exactly.',
+      settings: { angle: 120, scales: 'one', marks: '5' },
+    },
+    {
+      slug: 'adjacent-angles-on-a-protractor-fgd-and-dgk',
+      title: 'Adjacent angles on a protractor: ∠FGD and ∠DGK',
+      alt: 'A protractor centered on point G with rays through points F, D and K, making adjacent angles FGD and DGK with an arc in each',
+      caption:
+        'Three rays from G with the protractor centered on it: GF along the right-hand 0, GD and GK further round, each through a lettered point past the edge. An arc marks each of the adjacent angles ∠FGD and ∠DGK. Students measure both, then ∠FGK, and check that the two parts add up to the whole.',
+      settings: { angle: 48, next: 77, points: true, p1: 'F', vertex: 'G', p2: 'D', p3: 'K' },
+    },
+    {
+      slug: 'draw-an-angle-of-65-degrees-with-a-protractor',
+      title: 'Draw an angle of 65° with the protractor in place',
+      alt: 'A protractor turned 20° with its center on point Q at the end of ray QR, with no second ray, titled Draw ∠RQP = 65°',
+      caption:
+        'A construction question: ray QR with the protractor already on it, center on Q and baseline along the ray, all turned 20° so the ray isn’t level. There is no second ray. Students mark 65° on the inner scale, which counts from QR, and draw ray QP through it.',
+      settings: {
+        mode: 'draw', angle: 65, turn: 20, points: true, p1: 'R', vertex: 'Q', titleMode: 'text', title: 'Draw ∠RQP = 65°',
+      },
+    },
+  ]),
   ...examplesOf('segment-addition', [
     {
       slug: 'segment-addition-postulate-solve-for-x',
@@ -2116,6 +2512,100 @@ export const EXAMPLES: Example[] = [
         spans: [],
         start: 'triangle',
         end: 'triangle',
+      },
+    },
+  ]),
+
+  ...examplesOf('tape-diagram', [
+    {
+      slug: 'ratio-tape-diagram-boys-to-girls-2-to-3',
+      title: 'Ratio tape diagram: boys to girls 2 : 3 with a total of 40',
+      alt: 'Two tapes lined up on the left, Boys split into 2 equal units and Girls into 3 of the same units, with a brace down the right side across both tapes labeled 40',
+      caption:
+        'A ratio tape diagram for boys to girls in the ratio 2 : 3. The Boys tape has 2 units and the Girls tape has 3, every unit the same length, and a brace across both tapes gives the total, 40 students. Students find one unit, then how many boys and girls there are.',
+      settings: {
+        tapes: [
+          { name: 'Boys', parts: [{ label: '' }, { label: '' }] },
+          { name: 'Girls', parts: [{ label: '' }, { label: '' }, { label: '' }] },
+        ],
+        braces: [{ side: 'right', from: 0, to: 1, label: '40' }],
+        scale: 'equal',
+      },
+    },
+    {
+      slug: 'fraction-division-tape-diagram-3-1-2-divided-by-3-4',
+      title: 'Fraction division tape diagram: 3 1/2 ÷ 3/4',
+      alt: 'A tape of 4 wholes, each split into fourths by thin lines with thick lines between wholes; the first 14 fourths are shaded with a brace over them labeled 3 1/2, and braces under groups of 3 fourths are labeled 1, 2, 3 and 4, with a last brace under 2 fourths labeled 2/3',
+      caption:
+        'How many 3/4 are in 3 1/2? The tape is 4 wholes split into fourths, thick lines between the wholes and thin lines between the fourths, with 3 1/2 shaded and braced above. Braces below count the groups of 3/4: four whole groups, and 2/3 of a group left over.',
+      settings: {
+        tapes: [{ parts: Array.from({ length: 16 }, (_, i) => (i < 14 ? { shade: 'gray' as const } : {})), group: 4 }],
+        braces: [
+          { side: 'above', from: 0, to: 13, label: '3 1/2' },
+          { side: 'below', from: 0, to: 2, label: '1' },
+          { side: 'below', from: 3, to: 5, label: '2' },
+          { side: 'below', from: 6, to: 8, label: '3' },
+          { side: 'below', from: 9, to: 11, label: '4' },
+          { side: 'below', from: 12, to: 13, label: '2/3' },
+        ],
+      },
+    },
+    {
+      slug: 'comparison-tape-diagram-how-many-more',
+      title: 'Comparison tape diagram: how many more?',
+      alt: 'Two tapes lined up on the left, Ava labeled 75 and Ben labeled 45, with a gray part labeled ? on the end of Ben’s tape reaching to the end of Ava’s',
+      caption:
+        'A comparison model for a “how many more” problem: Ava has 75 and Ben has 45, drawn to scale on the same unit. The gray part on the end of Ben’s tape is the difference, marked ?, so students can write 45 + ? = 75 or 75 − 45 = ?.',
+      settings: {
+        tapes: [
+          { name: 'Ava', parts: [{ label: '75' }] },
+          { name: 'Ben', parts: [{ label: '45' }, { label: '?', shade: 'gray' as const }] },
+        ],
+        sizes: [{ label: '?', size: '30' }],
+      },
+    },
+    {
+      slug: 'strip-diagram-whole-above-parts-36-8-4w',
+      title: 'Strip diagram with the whole above the parts: 36 = 8 + 4w',
+      alt: 'Two strips of the same length: the top strip labeled 36, and the bottom strip split into a part labeled 8 and four equal parts labeled w, with the equation 36 = 8 + 4w underneath',
+      caption:
+        'A two-row strip diagram, with the whole as its own strip above the parts rather than a brace. The bottom strip is a known part, 8, and four equal parts w, and the equation 36 = 8 + 4w is written underneath for students to solve.',
+      settings: {
+        tapes: [
+          { parts: [{ label: '36' }] },
+          { parts: [{ label: '8' }, { label: 'w' }, { label: 'w' }, { label: 'w' }, { label: 'w' }] },
+        ],
+        align: 'width',
+        caption: '36=8+4w',
+      },
+    },
+    {
+      slug: 'double-tape-diagram-3x-plus-4-equals-x-plus-12',
+      title: 'Double tape diagram: 3x + 4 = x + 12',
+      alt: 'Two tapes of the same length, the top split into x, x, x and 4, the bottom into x and 12, with the equation 3x + 4 = x + 12 underneath',
+      caption:
+        'An equation with the variable on both sides, as two tapes of the same length: 3x + 4 on top and x + 12 below. Taking one x off each tape leaves 2x + 4 the same length as 12, which students can see before they solve.',
+      settings: {
+        tapes: [
+          { parts: [{ label: 'x' }, { label: 'x' }, { label: 'x' }, { label: '4' }] },
+          { parts: [{ label: 'x' }, { label: '12' }] },
+        ],
+        sizes: [{ label: 'x', size: '4' }],
+        caption: '3x+4=x+12',
+      },
+    },
+    {
+      slug: 'percent-tape-diagram-30-percent-of-50',
+      title: 'Percent tape diagram: 30% of 50',
+      alt: 'A tape split into 10 equal parts each labeled 10%, the first 3 hatched, with a box the full width of the tape on top of it labeled 100% = 50 and a brace under the hatched parts labeled 30% = ?',
+      caption:
+        'A percent tape in tenths for finding 30% of 50. Each of the 10 equal parts is 10%, the box across the top says the whole is 100% = 50, and the 3 hatched parts are braced below as 30% = ?. The hatching still shows on a black-and-white copy.',
+      settings: {
+        tapes: [{ parts: Array.from({ length: 10 }, (_, i) => ({ label: '10%', ...(i < 3 ? { shade: 'hatch' as const } : {}) })) }],
+        braces: [
+          { side: 'above', from: 0, to: 9, label: '100%=50', style: 'box' as const },
+          { side: 'below', from: 0, to: 2, label: '30%=?' },
+        ],
       },
     },
   ]),
@@ -2304,6 +2794,62 @@ export const EXAMPLES: Example[] = [
         ],
         angles: {},
       },
+    },
+  ]),
+
+  ...examplesOf('unit-circle', [
+    {
+      slug: 'unit-circle-chart-with-degrees-radians-and-coordinates',
+      title: 'Unit circle chart with degrees, radians and coordinates',
+      alt: 'A unit circle with points at the 16 special angles, each labeled inside the circle with its degrees and radians and outside it with its coordinates (cos θ, sin θ)',
+      caption:
+        'The full unit circle, with a point and a spoke at every multiple of 30° and 45°. Each angle is written in degrees and radians just inside the circle, like 150° and 5π/6, and its coordinates are written just outside it, like (−√3/2, 1/2). Use it as a reference sheet for exact trig values.',
+      settings: {},
+    },
+    {
+      slug: 'blank-unit-circle-to-fill-in',
+      title: 'Blank unit circle to fill in',
+      alt: 'A unit circle with blank lines for the degrees, radians and coordinates of 12 special angles, with only the four angles on the axes filled in: 0°, 90°, 180° and 270°',
+      caption:
+        'A fill-in unit circle with a point at each of the 16 special angles. The four angles on the axes are given, with their degrees, radians and coordinates; at the other 12 points, the degrees and radians are blank lines inside the circle and the coordinates are ( ___ , ___ ) outside it. Students fill in the rest.',
+      settings: {
+        degrees: 'blank',
+        radians: 'blank',
+        coords: 'blank',
+        switched: ['d0', 'r0', 'c0', 'd90', 'r90', 'c90', 'd180', 'r180', 'c180', 'd270', 'r270', 'c270'],
+      },
+    },
+    {
+      slug: 'first-quadrant-of-the-unit-circle-with-special-right-triangles',
+      title: 'First quadrant of the unit circle with special right triangles',
+      alt: 'The first quadrant of the unit circle with points at 0°, 30°, 45°, 60° and 90°, each with its degrees, radians and coordinates, and a dashed leg from each of 30°, 45° and 60° down to the x-axis with a right angle',
+      caption:
+        'A quarter of the unit circle, from 0° to 90°, with points at 30°, 45° and 60° labeled with their degrees, radians and coordinates. A dashed leg drops from each point to the x-axis, making the 30-60-90 and 45-45-90 triangles with a hypotenuse of 1 that the coordinates come from.',
+      settings: { quadrant: '1', triangles: true },
+    },
+    {
+      slug: '150-degrees-in-standard-position-with-reference-angle-and-triangle',
+      title: '150° in standard position with its reference angle and triangle',
+      alt: 'An angle of 150° in standard position on a unit circle, with a turn arrow from the positive x-axis, its 30° reference angle, a shaded reference triangle with sides √3/2, 1/2 and 1, and the point (−√3/2, 1/2)',
+      caption:
+        'An angle of 150° drawn in standard position on the unit circle, with an arrow turning counterclockwise from the positive x-axis to the terminal side in quadrant II. The reference angle of 30° is marked against the negative x-axis, and the shaded reference triangle has legs √3/2 and 1/2 and hypotenuse 1. The point where the terminal side meets the circle is labeled (−√3/2, 1/2).',
+      settings: { view: 'angle', theta: '150', refLabel: 'measure', triangle: 'shaded' },
+    },
+    {
+      slug: 'point-p-minus-3-4-on-a-circle-of-radius-5',
+      title: 'Point P(−3, 4) on a circle of radius 5',
+      alt: 'A circle of radius 5 centered at the origin with ticks at every whole number, the point P(−3, 4) on it, the angle θ from the positive x-axis, and a reference triangle with sides 3, 4 and 5',
+      caption:
+        'A circle of radius 5 on axes with a tick at every whole number, and the point P(−3, 4) where the terminal side of the angle θ meets it. The reference triangle drops from P to the x-axis, with legs 3 and 4 and hypotenuse 5. Students find all six trig values of θ from the point.',
+      settings: { view: 'angle', from: 'point', x: '-3', y: '4', angleLabel: 'text', pointLabel: 'both', triangle: 'outline', ticks: true },
+    },
+    {
+      slug: 'coterminal-angle-405-degrees-with-a-spiral-arrow',
+      title: 'Coterminal angle of 405° with a spiral arrow',
+      alt: 'An angle of 405° on axes with no circle, its spiral arrow making one full turn and 45° more, with the initial side and terminal side named',
+      caption:
+        'An angle of 405° in standard position on axes, with a spiral arrow that makes one full counterclockwise turn and then 45° more, ending at the terminal side in quadrant I. The initial side and terminal side are named. Use it to show that 405° is coterminal with 45°.',
+      settings: { view: 'angle', theta: '405', circle: false, pointLabel: 'none', sideNames: true },
     },
   ]),
 ]

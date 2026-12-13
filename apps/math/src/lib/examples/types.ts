@@ -7,7 +7,9 @@ import type { Settings as BarGraphSettings } from '$lib/generators/bar-graph/set
 import type { Settings as BoxPlotSettings } from '$lib/generators/box-plot/settings'
 import type { Settings as CircleSettings } from '$lib/generators/circle/settings'
 import type { Settings as GridSettings } from '$lib/generators/coordinate-grid/settings'
+import type { Settings as CongruentSettings } from '$lib/generators/congruent-triangles/settings'
 import type { Settings as DotPlotSettings } from '$lib/generators/dot-plot/settings'
+import type { Settings as DoubleNumberLineSettings } from '$lib/generators/double-number-line/settings'
 import type { Settings as CumulativeSettings } from '$lib/generators/cumulative-frequency/settings'
 import type { Settings as HistogramSettings } from '$lib/generators/histogram/settings'
 import type { LengthSettings } from '$lib/generators/length-reading/settings'
@@ -16,28 +18,41 @@ import type { Settings as NetSettings } from '$lib/generators/net/settings'
 import type { Settings as NormalCurveSettings } from '$lib/generators/normal-curve/settings'
 import type { Settings as NumberLineSettings } from '$lib/generators/number-line/settings'
 import type { Settings as PieChartSettings } from '$lib/generators/pie-chart/settings'
+import type { ProtractorSettings } from '$lib/generators/protractor/settings'
+import type { Settings as PolarGraphSettings } from '$lib/generators/polar-graph/settings'
 import type { Settings as PolygonSettings } from '$lib/generators/regular-polygon/settings'
 import type { Settings as ScatterPlotSettings } from '$lib/generators/scatter-plot/settings'
 import type { Settings as SegmentAdditionSettings } from '$lib/generators/segment-addition/settings'
+import type { Settings as SimilarFiguresSettings } from '$lib/generators/similar-figures/settings'
 import type { Settings as StemAndLeafSettings } from '$lib/generators/stem-and-leaf/settings'
 import type { Settings as TableOfValuesSettings } from '$lib/generators/table-of-values/settings'
+import type { Settings as TapeDiagramSettings } from '$lib/generators/tape-diagram/settings'
 import type { Settings as TreeDiagramSettings } from '$lib/generators/tree-diagram/settings'
 import type { Settings as TriangleSettings } from '$lib/generators/triangle/settings'
+import type { Settings as TriangleCentersSettings } from '$lib/generators/triangle-centers/settings'
 import type { Settings as TwoWayTableSettings } from '$lib/generators/two-way-table/settings'
+import type { Settings as UnitCubesSettings } from '$lib/generators/unit-cubes/settings'
+import type { Settings as UnitCircleSettings } from '$lib/generators/unit-circle/settings'
 import type { Settings as VennSettings } from '$lib/generators/venn-diagram/settings'
 import type { Settings as QuadrilateralSettings } from '$lib/shapes/quadrilateral/settings'
 
 /** Each generator's settings, by generator id. */
 export interface SettingsById {
   'coordinate-grid': GridSettings
+  'polar-graph': PolarGraphSettings
   'number-line': NumberLineSettings
+  'double-number-line': DoubleNumberLineSettings
   'triangle': TriangleSettings
+  'congruent-triangles': CongruentSettings
+  'triangle-centers': TriangleCentersSettings
   'rectangle': QuadrilateralSettings
   'parallelogram': QuadrilateralSettings
   'trapezoid': QuadrilateralSettings
   'kite': QuadrilateralSettings
   'regular-polygon': PolygonSettings
+  'similar-figures': SimilarFiguresSettings
   'prism': ShapeSettings
+  'unit-cubes': UnitCubesSettings
   'cylinder': ShapeSettings
   'pyramid': ShapeSettings
   'cone': ShapeSettings
@@ -58,8 +73,11 @@ export interface SettingsById {
   'pie-chart': PieChartSettings
   'mapping-diagram': MappingSettings
   'table-of-values': TableOfValuesSettings
+  'tape-diagram': TapeDiagramSettings
   'length-reading': LengthSettings
+  'protractor': ProtractorSettings
   'circle': CircleSettings
+  'unit-circle': UnitCircleSettings
 }
 
 export type ExampleGeneratorId = keyof SettingsById

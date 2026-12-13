@@ -14,17 +14,59 @@ and `docs/adr/` for decisions.
   chart and axis titles (text or a blank line for students), axis labels, and
   a Figma-style end cap for each end of each axis. Presets, undo/redo, copy
   image, PNG/SVG download and copy link.
+- `/double-number-line` **Double Number Line Generator**: two or three lines
+  one above the other, split into the same number of equal parts (1 to 20)
+  so their ticks line up, each with a label on the left, its own start and
+  count-by (whole numbers, decimals or fractions) and its numbers written
+  plain, as percents or as money. Each tick on each line shows its number, a
+  blank box, a ? or nothing, set by clicking it on the figure; an answer key
+  fills the blanks in, and a dashed line or ring links the pairs at chosen
+  ticks.
+- `/polar-graph` **Polar Graph Generator**: a polar grid (full circle, top
+  half or first quadrant) of 1 to 12 rings counted by any number, spokes every
+  5° to 90°, angles written in radians, degrees or both. Rows like the
+  coordinate grid's: curves r = … or r² = … with an optional θ range and
+  direction arrows, lines through the pole, and labeled (r, θ) points with r
+  and θ or the right triangle to x and y drawn in. The graph of r against θ
+  can go beside it.
 - `/triangle` **Triangle Generator**: a triangle drawn to scale from any three
   of its sides and angles (typed with fractions or √), solved for the rest.
   Each side and angle is labeled with its measure, typed math like x, or
   nothing, with congruence marks; heights, right-angle squares, a unit,
   rounding, base side, flip and turn. Labels can be dragged on the figure.
+- `/congruent-triangles` **Congruent Triangles Generator**: two congruent
+  triangles in one figure, separate (the copy slid, flipped or turned),
+  sharing a side, at vertical angles, between parallel segments, as a
+  parallelogram and its diagonal, overlapping with a shared angle, or right
+  triangles for HL. A shortcut (SSS, SAS, ASA, AAS, HL) marks both triangles,
+  or marks are set by hand on matching parts and kept the same on both; each
+  part labeled with its measure, typed math or nothing by clicking it on the
+  figure; marks off for a blank copy, and a "Not drawn accurately" note.
+- `/triangle-centers` **Triangle Centers Generator**: a triangle set the
+  Triangle Generator's way with one construction on it: perpendicular
+  bisectors to the circumcenter, angle bisectors to the incenter, medians to
+  the centroid, altitudes to the orthocenter (sides and altitudes run on in
+  dashes outside an obtuse triangle), or one or all three midsegments. Lines
+  across the triangle or to the center, an inscribed or circumscribed circle,
+  segments from the center, and ticks, arcs, parallel arrows and right-angle
+  squares that turn off together. Every corner, angle, side, segment, point
+  and label on the figure can be clicked to rename it, label it (a measure,
+  typed math or nothing) or give it ticks or arcs, as on Parallel Lines.
 - `/rectangle`, `/parallelogram`, `/trapezoid`, `/kite` **Rectangle,
   Parallelogram, Trapezoid and Kite Generators**: one page each, drawing its
   own kinds (rectangles and squares; parallelograms and rhombi; trapezoids,
   isosceles and right trapezoids; kites) to scale from the measures the kind
   asks for. The same labels and markings as the triangle, plus parallel arrows,
   heights to AB and diagonals with a named crossing point.
+- `/similar-figures` **Similar Figures Generator**: two similar figures at a
+  typed scale factor (1 for congruent ones): two triangles or quadrilaterals side
+  by side, the copy reflected, turned or on the left; nested triangles with a
+  line parallel to one side; a bowtie; a right triangle with the altitude to its
+  hypotenuse; and shadow and mirror problems drawn as plain lines. Every side,
+  angle and piece of a side, on either figure, is clicked on the figure to label
+  it with its measure, a question mark, typed math or nothing, and to set its
+  ticks, arcs and parallel arrows; a whole side is labeled past a dimension line. Drawn to scale, or not, with a
+  note. Both figures keep the same line weight and label size.
 - `/regular-polygon` **Regular Polygon Generator**: a regular polygon of 3 to
   20 sides, sized by its side, radius or apothem, with the apothem, a radius or
   all the radii drawn from its center, and marks on every side and angle.
@@ -35,6 +77,12 @@ and `docs/adr/` for decisions.
   like AC, and a named line crossing at any point (a bisector). Labels in one
   letter are solved as a check, and the parts are drawn to the solved lengths
   unless typed.
+- `/unit-cubes` **Unit Cubes Generator**: a rectangular prism built of unit
+  cubes, 1 to 10 each way, in the Prism Generator's view: every cube drawn, the
+  box's outline with its bottom layers and a column showing the height, or the
+  outline with one row of cubes along each edge. Each edge is labeled with its
+  cube count, a length with a unit, a blank line or nothing, and the counted
+  rows can be tinted.
 - `/net` **Net Generator**: a 3D shape unfolded flat and drawn to scale from
   the 3D shape generators' measures: a cube in any of its 11 nets, a prism
   (rectangle, right or isosceles triangle, or regular polygon base), a pyramid
@@ -117,6 +165,37 @@ and `docs/adr/` for decisions.
   own label can be a blank line or a letter), with a key and color or
   black-and-white fills. A value left empty leaves its share as one empty
   sector; a table with no values draws a blank circle.
+- `/network-diagram` **Network Diagram Editor**: a network drawn by hand on a
+  board with three tools (Select, Add vertex, Connect): add lettered vertices,
+  drag them about, click one vertex then another to join them (the same one
+  twice for a loop; joined twice, the edges bow apart), and give each edge a
+  weight, one direction (an arrowhead at its end), a dash or a highlight in the
+  sidebar, which also lists degrees. Names and weights are placed in clear
+  space, a name kept clear of a busy vertex's loops and edges. It starts from
+  one of six examples (the seven bridges among them) or a blank board, keeps the
+  network in the browser (none of it in the address) and has no example pages.
+- `/protractor` **Protractor Generator**: an angle in whole degrees with a 180°
+  protractor over it (two scales or one, marked every 1°, 5° or 10°), its first
+  ray on the right-hand 0, the left-hand 0 or any reading, a second angle
+  beside it, a turn, rays to or past the edge, lettered points, arcs with a
+  letter or the measure, and an answer key; or, to draw, just the first ray.
+- `/tape-diagram` **Tape Diagram Generator**: one to five tapes lined up on
+  the left, each a row of parts labeled with a number, typed math like x or ?,
+  a blank line or nothing, shaded in a light color or hatched for copying, or
+  dashed for a difference, with a thick line every few parts for groups.
+  Braces over or under any parts, or across tapes on the right; parts to
+  scale or equal, one unit for every tape or each the same length, with
+  letters never drawn to their solved size unless typed. Builds the tapes
+  from a sum like 3x + 5 = 26 or 3x + 4 = x + 12.
+- `/unit-circle` **Unit Circle Generator**: the unit circle chart, with a point
+  at each angle of a family (multiples of π/6, of π/4, both, or every 15°) in
+  all four quadrants or one, labeled with degrees and radians inside the circle
+  and coordinates and tan θ outside it, each kind shown, blank or hidden, and
+  any label clicked to switch it; or one angle in standard position, typed in
+  degrees or radians with π (negative turns clockwise, past 360° a spiral) on a
+  circle of any radius or no circle, or drawn through a point (x, y), with its
+  reference angle, reference triangle and point labeled. The circle grows
+  when a chart's labels need room, so they never overlap.
 - `/<generator>/examples/<slug>` **Example figures** (see below), and
   `/reuse`, how teachers may reuse them.
 - `/about`, `/privacy`, `/sitemap.xml`, `/robots.txt`

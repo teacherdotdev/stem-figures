@@ -78,6 +78,44 @@ _Avoid_: Grid weight, grid color, contrast
 Whether a coordinate grid's trig functions read x in radians or degrees. It's one setting for the whole figure, set with the x-axis: radians, until the teacher types ° in the x-axis range (which switches it to degrees) or picks degrees.
 _Avoid_: Angle mode, trig mode
 
+### Polar graphs
+
+**Polar Graph**:
+A figure of rings around a pole, crossed by spokes, for plotting points (r, θ) and curves r = f(θ). Its generator is the Polar Graph Generator. It can be a full circle, the top half or the first quadrant.
+_Avoid_: Polar plot, polar paper, polar plane (fine as search words, not as the name)
+
+**Pole**:
+The point at the middle of a polar graph, where r is 0. The **polar axis** is the ray from it at θ = 0.
+_Avoid_: Origin, center
+
+**Ring**:
+One of the circles around the pole, each a step farther out (1 unless the teacher counts by something else, like 0.5 or 2). Ring numbers are written along one axis, 0, π/2, π or 3π/2, so they can sit where the curve isn't.
+_Avoid_: Circle (alone), radius line, gridline
+
+**Spoke**:
+One of the lines out from the pole at an equal angle apart, from every 5° to every 90°. The angle is written at the outer end of some or all of them, in radians, degrees or both. Spokes between the main ones start at the first ring, so the middle doesn't fill in.
+_Avoid_: Ray, radial line, angle line
+
+**Polar row**:
+What the teacher types on a polar graph, one per row like the coordinate grid's equations (`eq` in the address): a curve r = … or r² = …, with a θ range after a comma if it has one (r = θ, 0 ≤ θ ≤ 4π), a line through the pole like θ = π/4, or points (r, θ), labeled like A(3, π/3). θ is typed as theta. A curve with no θ range is drawn from 0 to 2π, or 0 to π when the second half would only draw over the first again (a circle through the pole, a rose with an odd number of petals). An r² curve skips where r² < 0, and a negative r is plotted the opposite way, at θ + π.
+_Avoid_: Function, polar function, equation (fine in teaching)
+
+**Angle unit** (on a polar graph):
+Whether plain numbers in its rows (an angle in a point or a θ range) and θ in sin θ are degrees or radians: degrees when the angles are written in degrees alone, otherwise radians. An angle typed with ° is always degrees and one with π always radians.
+_Avoid_: Angle mode
+
+**Direction arrows**:
+Arrowheads on a polar curve showing which way it is traced as θ grows: one at the end of its θ range, or three along it. Part of the curve's row style.
+_Avoid_: Arrows (alone; a coordinate grid's arrows are where a line leaves the grid), orientation
+
+**Point guide**:
+What's drawn with a polar point to show its coordinates, part of its row's style: r and θ (a line from the pole and an arc for θ; for a negative r, a dashed line out the way θ points too), or the triangle to x and y (also the right triangle down to the polar axis, its legs marked x and y, for converting to rectangular coordinates).
+_Avoid_: Construction, helper lines
+
+**Graph of r against θ**:
+The same curves on a coordinate grid beside the polar graph, θ across and r up, to read where r is positive, negative or 0.
+_Avoid_: Rectangular graph, companion graph, Cartesian graph
+
 ### Number lines
 
 **Number Line**:
@@ -143,6 +181,28 @@ _Avoid_: Edge, border, endpoint (that's a circle where a line stops)
 **Point label**:
 The letter written at a point, typed before it in textbook notation: A(1, 2) on a coordinate grid, P(0.35) on a number line. It's one letter, with primes or a subscript allowed (A′, A₁), and it belongs to its point, so it stays when the point's numbers change and goes when the point is deleted. A points row's style shows just the labels or the labels with their coordinates or values, A or A(0.35). On a number line a labeled point's value is never written, since it would give the answer away; endpoints and sequence terms aren't labeled.
 _Avoid_: Point name, vertex name (that's a triangle's), letter, tag
+
+### Double number lines
+
+**Double Number Line**:
+A figure of two or three horizontal number lines one above the other, split into the same number of equal parts so their ticks line up, for ratios, rates and percents: the numbers lined up at any tick make an equivalent ratio. Each line has a label on its left (a unit, like cups, miles, cost ($) or percent), its own start and count-by, and its numbers written plain, as percents or as money, with thousands commas. When a line's numbers are too wide to sit side by side, they are staggered on two rows so they keep their size. Its generator is the Double Number Line Generator.
+_Avoid_: Ratio line, number line diagram (fine as search words); ratio table, tape diagram, percent bar (other figures)
+
+**Equal parts** (on a double number line):
+How many equal intervals every line is split into, 1 to 20, typed as a number; each line has one more tick than that, and the panel says how many ticks next to it. The count is of parts, not ticks, as teachers say "split the line into 4 equal parts". Each line's numbers are its start plus a count-by for every part, so a line can't be drawn out of step with the others.
+_Avoid_: Intervals (in the code), divisions, segments
+
+**Tick show** (on a double number line):
+What one tick shows on one line: its number, a blank box, a ? or nothing. The teacher clicks a number on the figure to move it on to the next, or sets a whole line at once (numbers, boxes, ?s or nothing). A blank box and a ? are both blanks with an answer; a tick left with nothing is just bare.
+_Avoid_: Hidden value, label mode
+
+**Answer key** (on a double number line):
+The same figure with every blank box and ? filled in with its number, in red. The panel lists each blank's answer whichever copy is shown.
+_Avoid_: Solutions, teacher copy
+
+**Marked pair**:
+The numbers at one tick on every line, linked by a dashed line between the lines or a ring around the column, to point out the unit rate or the pair a question asks for. A figure can mark any number of ticks, all in the same style.
+_Avoid_: Highlight, guide line, column
 
 ### Transformations
 
@@ -254,6 +314,66 @@ _Avoid_: Shape (alone), polygon
 The second triangle two sides and a non-included angle can make (the ambiguous case). The generator draws the one whose unknown angle is acute unless the teacher switches to the other.
 _Avoid_: Second solution, alternate
 
+### Congruent triangles
+
+**Congruent pair**:
+A figure of two congruent triangles for congruence proofs and CPCTC, the second always an exact copy of the first, moved by a slide, flip or turn. Its generator is the Congruent Triangles Generator. Similar triangles, with a scale factor, are a different figure.
+_Avoid_: Triangle pair, two triangles, congruence diagram (fine as search words)
+
+**Layout** (of a congruent pair):
+How the two triangles sit together: separate (side by side, the copy slid, flipped or turned), sharing a side (a kite), meeting at vertical angles (a bowtie), between parallel segments (a Z), a parallelogram cut by a diagonal, overlapping with a shared angle, or two right triangles for HL. Each layout names its own points, A to F in order, and the congruence statement follows from them, such as △ABC ≅ △EDC for a bowtie.
+_Avoid_: Arrangement, configuration, type
+
+**Matching parts**:
+A side or angle of one triangle and the side or angle of the other that the congruence pairs it with: corresponding parts. Their congruence marks are set once and drawn on both, so they can't disagree; each part keeps its own label. One part can match itself when both triangles share it, like a kite's diagonal (the reflexive property) or overlapping triangles' shared angle. Overlapping triangles' long sides run through the other triangle's corner, so they're marked by their outer pieces instead. Each part is labeled and marked by clicking it on the figure, which also lights up the part it matches; its popup also sets its measure, which is the first triangle's measure, so editing either of two matching parts changes both.
+_Avoid_: Corresponding parts (fine in teaching), pair (alone)
+
+**Shortcut**:
+SSS, SAS, ASA, AAS or HL: the way of proving the triangles congruent that the marks show. Picking one puts ticks on the matching sides it uses and arcs on the matching angles, numbered one, two, three so each reads as its own; HL needs a right angle. Setting a mark by hand makes it Custom. SSA and AAA, which don't prove congruence, aren't offered.
+_Avoid_: Postulate, theorem, criterion, case (all fine in teaching)
+
+**Free part**:
+A part the figure gives without being told: a shared side or angle, vertical angles, or alternate interior angles between parallel segments. A shortcut uses free parts where it can, but they're left unmarked, for students to spot, unless the teacher asks to mark them.
+_Avoid_: Given (that's what the marks show), reflexive part
+
+**Blank copy**:
+The same pair with every congruence mark, square and arrow hidden, for students to mark the given information themselves. Letters and labels stay.
+_Avoid_: Unmarked version, student version
+
+### Triangle centers
+
+**Triangle centers figure**:
+A **Triangle** with one **Construction** drawn on it, marked and labeled for students. Its generator is the Triangle Centers Generator, which sets the triangle the Triangle Generator's way and draws one construction at a time, never several centers at once.
+_Avoid_: Points of concurrency diagram (fine as a search word)
+
+**Construction**:
+The special segments drawn on the triangle: the perpendicular bisectors of its sides, meeting at the **circumcenter**; its angle bisectors, meeting at the **incenter**; its medians, meeting at the **centroid**; its altitudes, meeting at the **orthocenter**; or a **midsegment**. Each is an **Extra line** in the shape sense.
+_Avoid_: Center type, mode
+
+**Triangle center**:
+The point a construction's three lines meet at, shown as a dot and named with its own letter: P for the circumcenter, I for the incenter, G for the centroid and H for the orthocenter by default. Each center keeps its own letter, so switching back brings it back. When the orthocenter is a right triangle's corner, that corner is named for both, as in C = H.
+_Avoid_: Center (alone; a regular polygon's center is different), point of concurrency
+
+**Midsegment**:
+The segment joining the middles of two sides, parallel to the third side and half as long. It's named by the side it's parallel to; one or all three can be drawn.
+_Avoid_: Midline, mid-segment
+
+**Point on a side**:
+Where a construction meets a side and that can be named, D on BC, E on CA and F on AB by default: the midpoints (circumcenter, centroid, midsegment), the feet of the altitudes (orthocenter), or where the inscribed circle touches (incenter).
+_Avoid_: Foot (alone; that's only the orthocenter's)
+
+**Reach**:
+How far a construction's lines run: across the triangle to the side opposite where they start, or only as far as the center. Lines always reach the center, wherever it is; an orthocenter's altitudes always reach their feet, and run on in dashes to an orthocenter outside the triangle.
+_Avoid_: Length, extent
+
+**Spokes**:
+The circumcenter's segments to the corners, or the incenter's segments to the sides at right angles: the equal distances its theorem is about. Drawn dashed unless the teacher picks another line.
+_Avoid_: Radii (they are, but the circle is optional)
+
+**Segment label**:
+A **Part label** on one piece of the construction: half a side, a corner to the center, the center to a point on a side, an altitude or a midsegment. Like an extra line's label, it's a length, typed math such as 3x + 8, or nothing. The teacher sets it by clicking the segment, or its label, on the figure, where its congruence ticks are set too: the construction's own (on the halves of a side split at its midpoint) until the teacher picks others. The triangle's corners, angles, sides and points are named, labeled and marked the same way, by clicking them. A right-angle square where a line meets a side is hidden, or brought back, by clicking it; a right triangle's own square by clicking its angle. Marks off hides them all.
+_Avoid_: Side label (the triangle's own sides keep theirs)
+
 ### Quadrilaterals
 
 **Quadrilateral**:
@@ -267,6 +387,32 @@ _Avoid_: Type, shape (alone), category
 **Trapezoid**:
 A quadrilateral with exactly one pair of parallel sides, its **bases**; the other two are its **legs**. A right trapezoid has a leg at right angles to both bases.
 _Avoid_: Trapezium (what UK teachers call it; fine as a search word)
+
+### Similar figures
+
+**Similar figures**:
+Two figures of the same shape at different sizes, drawn together from the first figure's measures and a scale factor in the Similar Figures Generator. A scale factor of 1 makes them congruent.
+_Avoid_: Scaled shapes, matching figures
+
+**Scale factor**:
+How many times the size of the first figure the copy is, typed as a number or fraction: 2 doubles it, 1/2 halves it. It always runs from the first figure to the copy.
+_Avoid_: Ratio, multiplier, dilation factor (fine as a search word)
+
+**Copy**:
+The second of two similar figures, worked out from the first and the scale factor. Each of its parts matches the first figure's part in the same place (A with D), and a part's popup on the figure names the part it matches. A part whose points have no names is called by what it is (the hypotenuse, the second object's shadow) or by its place on its figure (side 2 of the copy), never by letters the teacher can't see. A measure typed in a copy's part's popup changes the part it matches: an angle as typed, a side divided by the scale factor, which stays as the teacher typed it.
+_Avoid_: Image (that's a transformation's), second figure, duplicate
+
+**Layout**:
+How a pair of similar figures is arranged: side by side; nested triangles, where a line parallel to one side cuts off the copy at a shared corner; a bowtie, where the copy meets the first triangle at a point between parallel sides; the altitude to the hypotenuse of a right triangle; shadows; or a mirror. Shadows and a mirror are drawn as plain geometry: upright segments on a ground line, with the sun's rays or the path of the light.
+_Avoid_: Arrangement, type, template
+
+**Whole side**:
+A side that other points split into pieces, such as AD with B on it in nested triangles, labeled past a dimension line (a thin line with a bar at each end) so its label can't be mistaken for a piece's.
+_Avoid_: Full length, total
+
+**Not drawn to scale**:
+A figure whose copy is drawn only somewhat bigger or smaller than the first figure (1.25 to 2 times, or 0.5 to 0.8), whatever the scale factor, with a note under it, typed or left off. Its labels still come from the measures, or are typed.
+_Avoid_: Sketch, approximate
 
 ### Regular polygons
 
@@ -386,6 +532,24 @@ _Avoid_: Heading, bearing, rotation
 The angle over 180° that wraps around the outside, such as the 300° beside a 60° angle. It's an angle like any other, so it can be labeled, marked and shaded.
 _Avoid_: Exterior angle (a shape's is different), outside angle
 
+### Protractors
+
+**Protractor** (the figure):
+An angle with a 180° protractor laid over it, its center on the vertex and its baseline along the right-hand 0, for students to read the angle, or, in draw mode, just the first ray with the protractor already on it, for them to draw the angle. Its generator is the Protractor Generator, Length Reading's partner for angles. It has no full-circle protractor, reflex angles or bearings.
+_Avoid_: Angle reading, angle measurer, protractor diagram
+
+**Scale** (on a protractor):
+A row of numbers from 0 to 180 around the protractor. With two scales, the **inner scale** counts from 0 on the right and the **outer scale** from 0 on the left, so a ray's two readings add up to 180°; with one, its single row counts from the 0 the first ray is on.
+_Avoid_: Row, ring, inner and outer numbers
+
+**Reading** (on a protractor):
+The number on a scale where a ray crosses it. An angle is the difference of its two rays' readings on one scale, which is one reading when the first ray is on 0.
+_Avoid_: Value, measurement
+
+**First ray**:
+The ray the angle is measured from, lying on the right-hand 0, the left-hand 0 or any reading; the angle opens from it away from its 0 (counterclockwise from any reading). A second angle beside the first shares its second ray and opens on the same way.
+_Avoid_: Base ray, initial side (fine in teaching)
+
 ### Segment addition
 
 **Segment Addition**:
@@ -407,6 +571,32 @@ _Avoid_: Bisector (only when it crosses at a midpoint), transversal, perpendicul
 **Solving** (in this figure):
 Working out the letter and every length from the labels, as a check shown under the parts: each span equals the sum of its parts, and parts with the same ticks are equal. Only numbers and expressions linear in one letter are read; a blank part follows from a span around it. Each part is drawn as long as its length, worked out this way, unless the teacher types the drawn lengths; none is drawn shorter than a fifth of the longest.
 _Avoid_: Answer (fine in an example's answer key), check
+
+### Tape diagrams
+
+**Tape Diagram**:
+A figure of one or more tapes stacked and lined up on the left, each a row of parts, with braces for totals, groups and differences: for word problems, ratios, fractions, percents and equations. Its generator is the Tape Diagram Generator.
+_Avoid_: Bar model, strip diagram, fraction bar (all fine as search words, not as the name); bar graph (bars standing on a value axis)
+
+**Tape**:
+One long rectangle of a tape diagram, split into parts, with its name (Ava, Boys, Before) to its left. A diagram has one to five; a tape that is a single part is a whole, as the top strip of a two-row strip diagram is.
+_Avoid_: Bar, strip, row
+
+**Part** (on a tape):
+One box of a tape, labeled with a number, typed math like x, 3/4 or 10%, a question mark, a blank line or nothing. It can be shaded light gray, blue or yellow, or with hatching, dots or cross-hatching that still show on a black-and-white copy.
+_Avoid_: Segment, section, box, unit (a unit is any one of a tape's equal parts)
+
+**Group** (on a tape):
+A run of parts closed off by a thick line, with thin lines between the parts inside it: wholes split into fourths for fraction division, or groups of x and 9 for 4(x + 9). Set as a thick line every so many parts.
+_Avoid_: Partition, subdivision, chunk
+
+**Brace** (on a tape diagram):
+A mark over or under a run of parts on one tape, or down the right side across tapes, with its own label: the total, a group of the divisor, the difference. It's drawn as a curly brace, or as a **box**: a bar right against the tape, exactly as wide as the parts it covers and as tall as a tape, sharing its edge with the tape, with its label inside and a shade like a part's (the whole bar of a bar model). Boxes go nearest the tape, curly braces beyond them; braces on the same side of a tape that overlap go in separate rows, the shorter nearer the tape. Down the right side, a brace or box sits just past the tapes it covers (the longest of them), not past every tape on the figure.
+_Avoid_: Bracket, span (that's a segment addition figure's), total
+
+**Drawn length** (on a tape diagram):
+How long a part is drawn: its number when to scale, or the same for every part. A part with a letter, ? or nothing in it is drawn as long as the size typed for its label; or else at its real length when the figure settles it (each brace labeled with a number is the sum of its parts, and tapes stretched to the same length have equal totals, so 45 and ? under 120 draws ? as 75); or else as the average numbered part on a tape of two or more parts. Every part with the same label is the same length. Tapes share one unit length, or are each stretched to the same length.
+_Avoid_: Width, scale (that's the to-scale choice), size
 
 ### Circles
 
@@ -457,6 +647,40 @@ _Avoid_: Region, face, shape (that's a different figure)
 **Measures** (in this figure):
 The circle's circumference and area, and each shaded enclosed area's size (with its arc's angle and length when it runs along one arc, as a sector or segment does), worked out from the radius and shown on the page in terms of π and as a decimal. They're for the teacher and never printed in the figure.
 _Avoid_: Answers, results, solutions
+
+### Unit circles
+
+**Unit Circle** (the figure):
+A circle of radius 1 centered on the origin of a pair of axes, drawn one of two ways: as a chart, with a point at each angle of an angle family labeled with its degrees, radians, coordinates (cos θ, sin θ) and tan θ, or as one angle in standard position. Its generator is the Unit Circle Generator. A circle with chords, tangents and inscribed angles is a **Circle**.
+_Avoid_: Trig circle, unit circle chart (fine as a search word, not as the name)
+
+**Angle family**:
+Which angles a chart has points at: the multiples of π/6 (30°), the multiples of π/4 (45°), both (the 16 special angles), or every 15°. A chart writes coordinates and tan θ only at the special angles, multiples of 30° and 45°, so in every 15° the angles between them have their degrees and radians only.
+_Avoid_: Angle set, increments, special angles (that's the multiples of 30° and 45° alone)
+
+**Label kind** (on a unit circle chart):
+Degrees, radians, coordinates or tan θ. Each is shown, blank or hidden for the whole chart. Degrees and radians sit inside the circle along each point's spoke; coordinates and tan θ outside it.
+_Avoid_: Label set, layer
+
+**Switched label**:
+A chart label clicked on the figure to the other of written and blank: a blank one in a kind that's shown, or a written one in a kind that's blank, so a fill-in chart can give a few values (the four on the axes, say) and leave the rest. It's kept by its kind's letter and its angle, like c45.
+_Avoid_: Blank (alone; a whole kind can be blank), override, given
+
+**Standard position**:
+An angle drawn from the positive x-axis (its **initial side**) round to its **terminal side**, counterclockwise when it's positive and clockwise when it's negative, with a turn arrow from one to the other. Past 360° the arrow is a spiral that opens out by a step each turn, so every turn shows.
+_Avoid_: Rotation (that's a transformation), direction (that's a ray's, on an Angles figure)
+
+**Reference angle**:
+The acute angle between the terminal side and the x-axis, never the y-axis, marked with an arc at the origin. An angle on an axis has none; under 90° it's the angle itself, so it isn't marked twice.
+_Avoid_: Related angle, related acute angle (fine as search words)
+
+**Reference triangle**:
+The right triangle from the origin to the point on the terminal side and straight down (or up) to the x-axis, with its right angle on the x-axis. Its sides are labeled with their lengths, x, y and r, or blanks. On a chart, each special point's reference triangle is its spoke and a dashed leg.
+_Avoid_: Special triangle (the 30-60-90 and 45-45-90 are reference triangles at 30°, 45° and 60°)
+
+**Point** (on a unit circle):
+Where the terminal side meets the circle, at (r cos θ, r sin θ), written exactly when it can be (5√3/2), as a rounded decimal when it can't. An angle can also be given by a point instead, like (−3, 4); its circle then goes through the point, with a radius of its distance from the origin.
+_Avoid_: Terminal point (fine in teaching), coordinate pair
 
 ### Data displays
 
@@ -713,6 +937,28 @@ _Avoid_: Slant, lateral height, side length
 How far an oblique shape's top slides sideways past its base, measured along the base's extended line. Any two of the height, the lean and the slanted side edge are enough; the third is worked out.
 _Avoid_: Offset, shift, overhang
 
+### Unit cubes
+
+**Unit cube**:
+A cube one unit long on every edge, the thing students count to find a volume. The Unit Cubes Generator draws a box built of them, from 1 to 10 cubes each way, in the Prism Generator's view, every face solid so it hides what's behind it.
+_Avoid_: Block, cubie, cube (alone, which is a 3D shape)
+
+**Fill** (of a box of unit cubes):
+Which cubes are drawn: full (every cube), partly filled (the box's outline with its bottom layers filled and a column up the front left corner showing the height) or along the edges (the outline with one row of cubes along the length, width and height). A box that isn't full has its hidden edges dashed.
+_Avoid_: Mode, style, packing
+
+**Layer**:
+One level of cubes across the whole bottom of a box, length × width cubes. A partly filled box fills one or more layers from the bottom.
+_Avoid_: Floor, level, slice
+
+**Counted rows**:
+The row of cubes along the front bottom edge (the length), the row going back along the bottom right edge (the width) and the column up the front left edge (the height), beside the three labeled edges. They can be tinted blue so students see which cubes were counted.
+_Avoid_: Highlighted edges, edge cubes
+
+**Edge labels** (of a box of unit cubes):
+One choice for all three edges: each edge's cube count (4 cubes), its length in a unit (4 cm, each cube one unit long), or nothing. Any edges can instead be left for students to find, shown as a blank line or a question mark; the answer key gives them.
+_Avoid_: Per-edge labels, dimension labels
+
 ### Composite 3D shapes
 
 **Composite 3D Shape**:
@@ -808,3 +1054,29 @@ _Avoid_: Missing value (that's the list of them), hidden value, gap
 **Pattern** (on a table of values):
 What the panel says the pairs do: linear, with its rate of change (and, for typed pairs, the line y = mx + b), not linear, or not a function when an x-value has two y-values. It's never written on the figure.
 _Avoid_: Trend, relationship, slope (fine in teaching)
+
+### Network diagrams
+
+**Network** (network diagram):
+Vertices joined by edges, drawn by hand in the Network Diagram Editor for graph theory and decision math: degree, Euler trails, spanning trees and shortest paths. Two vertices can be joined by several edges (**multiple edges**), and an edge can join a vertex to itself (a **loop**). Where the vertices sit means nothing; the teacher drags them about until the network reads clearly. The editor's sidebar lists each vertex's **degree** (how many edge ends meet it, so a loop counts 2) and which are odd.
+_Avoid_: Graph (fine in teaching and as a search word, but on this site a graph is drawn on axes), node diagram
+
+**Vertex** (in a network):
+A dot in a network, with a name beside it. A click on the board with the Add vertex tool adds one, named with the first free letter of A, B, C… (then AA, AB…); the name can be changed to any short word, or left empty. Its name is placed round it in the widest gap between its edges and loops, with a little room to spare; at a busy vertex it moves a little further out rather than crowd a line.
+_Avoid_: Node, point, dot (a shape has vertices too, named the same way, but they are its corners)
+
+**Edge** (in a network):
+A line joining two vertices, made with the Connect tool by clicking one vertex and then the other (or dragging from one to the other). It's straight, except where two vertices are joined by several edges: those bow apart as gentle arcs. It can have a **weight** (a number or a little math, such as 12 or x + 3), placed beside its middle in clear space, run one way, with an arrowhead at its end touching the vertex it points to, and be dashed or **highlighted**.
+
+**Loop** (in a network):
+An edge from a vertex back to itself, made with the Connect tool by clicking the vertex twice. It's drawn as a small round loop off the vertex, pointing into the widest gap between its other edges, with its weight just beyond it. Two loops at one vertex take two gaps, or share a wide one side by side, and a loop narrows to fit a tight gap. One way, it runs clockwise or counterclockwise. It adds 2 to the vertex's degree.
+_Avoid_: Self-edge, cycle (that's a route)
+
+**Tool** (in the Network Diagram Editor):
+What a click on the board does: Select (click a vertex or edge to change it in the sidebar, drag a vertex to move it), Add vertex, or Connect. Picked in the sidebar, or with V, A and C.
+_Avoid_: Mode (fine, but the editor says tool)
+_Avoid_: Arc, link, branch (that's a tree diagram's), side (that's a shape's)
+
+**Highlighted edge**:
+An edge drawn thick, to pick out a spanning tree, a route or a path among the rest. It's thickness, not color, so it survives a photocopier.
+_Avoid_: Bold edge, selected edge (selection is only the editor's, never printed)

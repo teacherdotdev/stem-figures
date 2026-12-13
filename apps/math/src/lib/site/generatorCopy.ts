@@ -88,7 +88,7 @@ export const COPY: Record<string, GeneratorCopy> = {
       },
       {
         q: 'What equations can I graph?',
-        a: 'Anything that can be written as y = …, such as y = 2x + 1, 2x + 3y = 6, y = −(x − 2)² + 3, y = 2^x or y = |x|, plus up-and-down lines like x = 4. Trig, log and ln functions work too, and any of these can be an inequality to shade. Circles, sideways curves and polar graphs aren’t drawn yet.',
+        a: 'Anything that can be written as y = …, such as y = 2x + 1, 2x + 3y = 6, y = −(x − 2)² + 3, y = 2^x or y = |x|, plus up-and-down lines like x = 4. Trig, log and ln functions work too, and any of these can be an inequality to shade. Circles and sideways curves aren’t drawn yet. For polar graphs, use the Polar Graph Generator.',
       },
       {
         q: 'Can I graph trig, log and exponential functions?',
@@ -125,6 +125,57 @@ export const COPY: Record<string, GeneratorCopy> = {
     ],
     imageAlt: 'A printable four-quadrant coordinate grid from −10 to 10 with the line y = 2x + 1 graphed on it, made with the Coordinate Grid Generator',
     educationalLevel: ['Middle school', 'High school', 'Algebra 1', 'Algebra 2'],
+  },
+  'polar-graph': {
+    heading: 'Polar grids and polar graphs',
+    intro: [
+      'The Polar Graph Generator draws a polar grid of rings around a pole, with spokes at the angles you choose, written in radians, degrees or both. Leave it blank as polar graph paper, or type curves and points to graph on it: circles, cardioids, limaçons with and without an inner loop, roses, lemniscates and spirals, typed as r = 1 + 2cos θ or r² = 9cos 2θ, and points like A(3, π/3) or (−2, 30°).',
+      'Teachers use it in Precalculus and Calculus for plotting polar points (negative r is plotted the opposite way), naming and sketching polar curves, matching equations to graphs, and converting between polar and rectangular coordinates. A point can show its r and θ, or the right triangle to its x and y, and the graph of r against θ can go beside the polar graph to read where r is positive, negative or 0.',
+    ],
+    settings: [
+      'Curves and points to graph, one per row: r = … or r² = … with an optional θ range, a line through the pole like θ = π/4, and labeled (r, θ) points',
+      'Each row’s style: its color, a solid, dashed or dotted line, a thin, medium or thick line, direction arrows showing which way a curve is traced, and for points a dot or cross, the label with or without its coordinates, and r and θ or the triangle to x and y',
+      'A full circle, the top half or the first quadrant, with 1 to 12 rings counted by any number',
+      'Ring numbers along 0, π/2, π or 3π/2, on every ring, every second ring or none',
+      'Spokes every 5°, 10°, 15°, 22.5°, 30°, 45° or 90°, with the angles written in radians, degrees or both, on every spoke, every second or third, only the axes, or none',
+      'Light, standard or bold gridlines, or none, a chart title or a blank line for one, and the graph of r against θ beside the polar graph',
+    ],
+    faqs: [
+      {
+        q: 'How do I make blank polar graph paper?',
+        a: 'Leave the rows empty, then pick the angles and rings under Grid, and the spokes and which angles are written under More grid settings. Spokes every π/12 with the angles on every second spoke is the usual polar paper; spokes every 30° with every angle written suits a degree lesson.',
+      },
+      {
+        q: 'What curves can I graph?',
+        a: 'Anything written as r = … or r² = … in θ, such as r = 3, r = 4cos θ, r = 2 + 2cos θ (a cardioid), r = 1 + 2cos θ (a limaçon with an inner loop), r = 4sin(3θ) (a rose), r² = 9cos(2θ) (a lemniscate) or r = θ (a spiral), plus lines through the pole like θ = π/4. Type theta for θ, pi for π and ^ for a power, or pick one from Add a curve and change its numbers.',
+      },
+      {
+        q: 'Why is a rose with 3 petals only drawn from 0 to π?',
+        a: 'Because from π to 2π it draws the same petals again, which would print darker. The same goes for a circle like r = 4cos θ. Any curve can be given its own θ range after a comma, like r = θ, 0 ≤ θ ≤ 4π (type <= for ≤).',
+      },
+      {
+        q: 'How are lemniscates drawn?',
+        a: 'Type them as r² = …, like r^2 = 9cos(2θ). Where the right side is negative there is no point, so the curve skips those angles, and the loops meet exactly at the pole with no stray line joining them.',
+      },
+      {
+        q: 'How do I plot a point with a negative r?',
+        a: 'Type it as it is, like B(−2, π/6). It is plotted the opposite way, at π/6 + π. To show why, open the button before the row and choose r and θ: a dashed line runs out the way θ points, and a solid one goes back through the pole to the point.',
+      },
+      {
+        q: 'How do I show converting polar to rectangular coordinates?',
+        a: 'Type the point, like P(4, π/6), open the button before its row and choose Triangle to x and y. The point gets its line r from the pole, the arc for θ, and the right triangle down to the polar axis with its legs marked x and y.',
+      },
+      {
+        q: 'Can I show which way a curve is traced?',
+        a: 'Yes. Open the button before the curve’s row and pick Direction arrows: one arrowhead at the end of the θ range, or three along the curve, pointing the way it goes as θ grows.',
+      },
+      {
+        q: 'Can I use degrees?',
+        a: 'Yes. Under Angles, write the angles in degrees, or in radians and degrees together. With degrees alone, plain numbers in a point or a θ range are degrees, and so is θ in sin θ and cos θ. A number typed with ° is always in degrees and one typed with π always in radians.',
+      },
+    ],
+    imageAlt: 'A printable polar grid with rings numbered 1 to 3 and the limaçon r = 1 + 2cos θ graphed on it, beside the graph of r against θ, made with the Polar Graph Generator',
+    educationalLevel: ['High school', 'Precalculus', 'Calculus'],
   },
 
   'number-line': {
@@ -167,6 +218,48 @@ export const COPY: Record<string, GeneratorCopy> = {
     educationalLevel: ['Elementary school', 'Middle school', 'High school', 'Algebra 1'],
   },
 
+  'double-number-line': {
+    heading: 'Double number lines for ratios, rates and percents',
+    intro: [
+      'The Double Number Line Generator draws two number lines, or three, one above the other and split into the same number of equal parts, so their ticks line up. Each line has its own label on the left, like cups, miles or cost ($), and its own start and count-by, so the numbers above and below each other always make the same ratio.',
+      'Teachers use it for equivalent ratios in recipes and mixtures, unit rates and unit prices, percent of a number and finding the whole, and for lining up fractions, decimals and percents. Click any number on the figure to turn it into a blank box, a ? or nothing, then switch to the answer key to print the same figure with the blanks filled in.',
+    ],
+    settings: [
+      'Two or three lines, each with a label, the number it starts at and what it counts by, typed as whole numbers, decimals or fractions',
+      'How each line’s numbers are written: plain, as percents (20%) or as money ($7.50), with commas in numbers from 1,000 up',
+      'How many equal parts the lines are split into, typed from 1 to 20; each line gets one more tick mark than parts',
+      'What each tick shows on each line: its number, a blank box, a ? or nothing, set by clicking the number on the figure or for a whole line at once',
+      'A student copy or an answer key with every blank and ? filled in',
+      'A dashed line or a ring linking the numbers at any ticks, such as the unit rate',
+      'How each end of the lines finishes: an arrow, a circle or nothing',
+      'Small, medium or large labels',
+    ],
+    faqs: [
+      {
+        q: 'How do I make a double number line for a ratio?',
+        a: 'Give the first line the first quantity and the second line the other, each starting at 0 and counting by its part of the ratio. For 2 cups of flour to 3 cups of milk, count the flour line by 2 and the milk line by 3. Every pair of numbers lined up on the figure is then an equivalent ratio.',
+      },
+      {
+        q: 'How do I leave numbers blank for students?',
+        a: 'Click a number on the figure. The first click turns it into a blank box, the next into a ?, the next leaves the tick bare, and one more brings the number back. To blank a whole line, use the Boxes or ? button under it.',
+      },
+      {
+        q: 'Can I make an answer key?',
+        a: 'Yes. Choose Answer key and every blank box and ? is filled in with its number in red. The panel also lists each blank’s answer and the numbers it lines up with.',
+      },
+      {
+        q: 'How do I make a percent double number line?',
+        a: 'Set a line to write its numbers as percents and count it by 10, 20 or 25 so that 100% falls on a tick. It can run past 100%: count by 10 over 14 parts to reach 140%. Then show only the numbers the problem gives and leave the rest bare.',
+      },
+      {
+        q: 'Can it show fractions, decimals and percents together?',
+        a: 'Yes. Add a third line and count the lines by 1/4, 0.25 and 25 (written as percents), so 3/4, 0.75 and 75% line up on one tick.',
+      },
+    ],
+    imageAlt: 'A printable double number line with flour (cups) counting 0, 2, 4, 6, 8 over milk (cups) counting 0, 3, 6, 9, 12, made with the Double Number Line Generator',
+    educationalLevel: ['Middle school'],
+  },
+
   'triangle': {
     heading: 'Triangles drawn to scale, labeled for students',
     intro: [
@@ -205,6 +298,127 @@ export const COPY: Record<string, GeneratorCopy> = {
     ],
     imageAlt: 'A printable right triangle with legs labeled 3 and 4 and the hypotenuse labeled x, made with the Triangle Generator',
     educationalLevel: ['Middle school', 'High school', 'Geometry'],
+  },
+
+  'similar-figures': {
+    heading: 'Similar figures at the scale factor you type',
+    intro: [
+      'The Similar Figures Generator draws two similar figures from one set of measures and a scale factor. Give the first figure as you would in the Triangle Generator, or as a rectangle, parallelogram, rhombus, trapezoid or kite, type a scale factor like 3/2, and the copy is drawn 3/2 times its size, with every side worked out. A scale factor of 1 gives two congruent figures.',
+      'Six layouts cover the similar figures students meet from 7th grade through geometry: two figures side by side, the copy reflected or turned; nested triangles cut by a line parallel to one side; a bowtie, where two triangles meet between parallel sides; a right triangle split by the altitude to its hypotenuse; and shadow and mirror problems drawn as plain lines on the ground. Both figures keep the same line weight and label size, however different their sizes.',
+    ],
+    settings: [
+      'The layout: side by side, nested triangles, a bowtie, the altitude to the hypotenuse, shadows (apart, or ending at the same point) or a mirror',
+      'The first figure: a triangle from any three sides and angles, or a quadrilateral from its kind’s measures; the two parts of the hypotenuse; or an object’s height and its shadow or distance to the mirror',
+      'A scale factor typed as a whole number, decimal or fraction, with 1 for congruent figures',
+      'A label on every side, angle and piece of a side of either figure, set by clicking it on the figure: its measure, a question mark, math like x or 2x + 3, or nothing; in nested triangles a whole side is labeled past a dimension line, apart from its pieces',
+      'Congruence ticks, angle arcs, parallel arrows and point names, also set by clicking the part, and right-angle squares',
+      'Drawn to scale, or not, with a note such as Not drawn to scale; the copy reflected, turned or on the left; a unit, rounding, and labels dragged where you want them',
+    ],
+    faqs: [
+      {
+        q: 'Which way does the scale factor go?',
+        a: 'From the first figure to the copy. A scale factor of 2 draws the copy twice as big, and 1/2 draws it half the size. In nested triangles and a bowtie the copy shares a corner with the first triangle, so a scale factor bigger than 1 puts it outside.',
+      },
+      {
+        q: 'How do I label a side x for students to find?',
+        a: 'Click that side on the figure, pick Text and type x, or any math like 2x + 3, or pick ? for a question mark. Any other side shows its measure if you click it and pick Measure, worked out from the first figure and the scale factor.',
+      },
+      {
+        q: 'What does not drawn to scale change?',
+        a: 'The copy is still drawn bigger or smaller, so the picture never contradicts the labels, but only by between 1.25 and 2 times (or 0.5 to 0.8 times), so a scale factor of 10 doesn’t leave one figure tiny. A note under the figure says it isn’t to scale; change its words or clear it.',
+      },
+      {
+        q: 'Can I label a piece of a side or the whole side in nested triangles?',
+        a: 'Both. Each piece has its own label, written just outside it, and the whole side has one too, written past a thin dimension line with a bar at each end, so students can tell AD from DB.',
+      },
+      {
+        q: 'Why are the text and lines the same size on both figures?',
+        a: 'Both figures are drawn in one picture at one scale, so their lines and labels match whatever the scale factor. Resizing a picture of one figure in a document shrinks its text too; here the label size is one setting for the whole figure.',
+      },
+    ],
+    imageAlt: 'Two similar triangles side by side, ABC with sides 6, 4 and 5 and a reflected copy DEF at scale factor 3/2 with sides 9, 6 and x, made with the Similar Figures Generator',
+    educationalLevel: ['Middle school', 'High school', 'Geometry'],
+  },
+
+  'congruent-triangles': {
+    heading: 'Congruent triangle pairs for proofs, marked for students',
+    intro: [
+      'The Congruent Triangles Generator draws two congruent triangles in one figure: side by side, sharing a side like a kite, meeting at vertical angles in a bowtie, between parallel segments in a Z, as a parallelogram cut by a diagonal, overlapping with a shared angle, or as two right triangles for HL. The second triangle is always an exact copy of the first, slid, flipped or turned, so matching parts really are equal.',
+      'Pick SSS, SAS, ASA, AAS or HL and the matching sides get ticks and the matching angles get arcs on both triangles. Teachers use it for congruence statements, two-column and flowchart proofs, naming the shortcut, and CPCTC questions where matching sides are labeled 2x + 4 and 3x − 1. Turn the marks off for a blank copy students mark themselves.',
+    ],
+    settings: [
+      'The layout: separate triangles, a shared side, vertical angles, parallel segments, a parallelogram and its diagonal, overlapping triangles or right triangles',
+      'A shortcut, SSS, SAS, ASA, AAS or HL, that marks both triangles, or your own marks: one to three ticks on each pair of sides and arcs on each pair of angles, kept the same on both',
+      'Whether to also mark what the figure gives for free, like a shared side or vertical angles, and right-angle squares and parallel arrows',
+      'A label on each side and angle of each triangle, set by clicking it on the figure: its measure, math like 2x + 4, or nothing',
+      'The first triangle’s shape from any three sides and angles, typed in the panel or by clicking a side or angle on the figure, and the letter at each point, changed by clicking the point',
+      'For separate triangles, whether the copy is flipped and how far it’s turned; a unit, rounding, and a “Not drawn accurately” note',
+    ],
+    faqs: [
+      {
+        q: 'How do I make a blank copy for students to mark?',
+        a: 'Untick Show marks. The congruence ticks and arcs, right-angle squares and parallel arrows go, and the letters and labels stay (a labeled angle keeps one plain arc, to show which angle it is), so students can mark the given information themselves. Tick it again for the answer key.',
+      },
+      {
+        q: 'Does it mark the shared side or the vertical angles?',
+        a: 'Not unless you ask. Spotting the reflexive side, the vertical angles or the alternate interior angles is often the point of the proof, so they’re left unmarked. Tick Also mark to put marks on them too.',
+      },
+      {
+        q: 'Can I put an expression on a side to solve for x?',
+        a: 'Yes. Each part of each triangle has its own label, so a side can say 2x + 4 on one triangle and 3x − 1 on the matching side of the other. Click the side on the figure, choose Text and type the expression.',
+      },
+      {
+        q: 'Can I mark only some sides myself?',
+        a: 'Yes. Click a side or an angle on the figure and choose its ticks or arcs. The matching part on the other triangle changes with it, and the shortcut becomes Custom.',
+      },
+      {
+        q: 'Why are the long sides of overlapping triangles marked in two pieces?',
+        a: 'A tick in the middle of a long side would sit next to the point that splits it, so it wouldn’t be clear which segment is meant. The pieces are marked instead, the usual way: the short pieces match and the outer pieces match, so the long sides do too.',
+      },
+    ],
+    imageAlt: 'A printable pair of congruent triangles ABC and DEF, the second a mirror image, marked with ticks and arcs for SAS, made with the Congruent Triangles Generator',
+    educationalLevel: ['High school', 'Geometry'],
+  },
+
+  'triangle-centers': {
+    heading: 'Triangle centers and midsegments, marked for students',
+    intro: [
+      'The Triangle Centers Generator draws one construction on a triangle: the perpendicular bisectors meeting at the circumcenter, the angle bisectors meeting at the incenter, the medians meeting at the centroid, the altitudes meeting at the orthocenter, or a midsegment. Every point is worked out exactly, so the lines really meet at one point and a midsegment really is half the side it’s parallel to.',
+      'Teachers use it for the relationships within triangles unit: solve-for-x problems like PA = 4x − 8 and PB = 3x + 2, the centroid’s 2 : 1 split, and questions on where each center falls in acute, right and obtuse triangles. The marks students read are drawn for them: right-angle squares, ticks on equal parts, matching arcs on bisected angles and parallel arrows.',
+    ],
+    settings: [
+      'The triangle from any three sides and angles, as in the Triangle Generator, so it can be acute, right or obtuse',
+      'One construction: circumcenter, incenter, centroid, orthocenter, or one midsegment or all three',
+      'Lines that run across the triangle or stop at the center, solid, dashed or dotted',
+      'A circumscribed or inscribed circle, and segments from the center to the corners or to the sides',
+      'Click any part of the figure to change it: rename a corner, the center or a point on a side (midpoints, feet or where the circle touches), or label a side, an angle or a segment with its measure or math like 2x + 3',
+      'Ticks on any segment or side and arcs on any angle, set by clicking it, with the construction’s own marks on or off, and any one right-angle square hidden by clicking it; a unit and rounding',
+      'Which side sits at the bottom, flip and turn, and labels dragged where you want them',
+    ],
+    faqs: [
+      {
+        q: 'What happens with an obtuse triangle?',
+        a: 'The circumcenter and orthocenter move outside it, and the figure grows to keep them in view. For the orthocenter, the sides the altitudes land on run on in dashes, and the altitudes run on in dashes to where they meet.',
+      },
+      {
+        q: 'And with a right triangle?',
+        a: 'The circumcenter sits at the middle of the hypotenuse, and the orthocenter is the right angle’s corner, which is named for both, such as C = H.',
+      },
+      {
+        q: 'How do I write a centroid problem like 3x + 8 and x + 6?',
+        a: 'Pick Centroid and leave the medians running to the midpoints. Click the segment from a corner to the centroid on the figure, choose Text and type 3x + 8, then click the one from the centroid to the midpoint and type x + 6. Both labels go on the same side of the median. The longer part is always the one from the corner, twice the other, so 3x + 8 = 2(x + 6).',
+      },
+      {
+        q: 'Can I show several centers at once, or the Euler line?',
+        a: 'No. It draws one construction at a time so the figure stays readable. Make one figure for each center.',
+      },
+      {
+        q: 'Can I give the triangle coordinates?',
+        a: 'No. The triangle is set by its sides and angles, the way the Triangle Generator sets one, and isn’t drawn on a grid.',
+      },
+    ],
+    imageAlt: 'A printable triangle with its perpendicular bisectors meeting at the circumcenter P, the circumscribed circle and the segments PA and PB labeled 4x − 8 and 3x + 2, made with the Triangle Centers Generator',
+    educationalLevel: ['High school', 'Geometry'],
   },
 
   'rectangle': {
@@ -435,6 +649,51 @@ export const COPY: Record<string, GeneratorCopy> = {
     ],
     imageAlt: 'A printable rectangular prism labeled 8 cm, 3 cm and 5 cm with its hidden edges dashed, made with the Prism Generator',
     educationalLevel: ['Middle school', 'High school', 'Geometry'],
+  },
+
+  'unit-cubes': {
+    heading: 'Boxes built of unit cubes, for counting volume',
+    intro: [
+      'The Unit Cubes Generator draws a rectangular prism built of unit cubes, from 1 to 10 cubes long, wide and high. Every cube can be drawn, or just the outline of the box with its bottom layer filled and a column up one corner, or with a single row of cubes along its length, width and height. The edges round the back of the box are dashed.',
+      'Teachers use it when students first meet volume: counting the cubes in a layer and the layers in a box, finding how many more cubes fill a box, and moving from counting to multiplying length × width × height. The edges can be labeled with their number of cubes, a length like 4 cm, or nothing, and any edge can be left as a blank line or a question mark for students to work out.',
+    ],
+    settings: [
+      'The length, width and height, each 1 to 10 cubes',
+      'Which cubes are drawn: every one, the bottom layers with a column showing the height, or one row along each edge',
+      'How many layers are filled from the bottom, and whether the column shows',
+      'The edges labeled with their cube counts, their lengths with a unit (cm, m, mm, in, ft, yd or units), or nothing',
+      'Any edges left for students to find, shown as a blank line or a question mark',
+      'The rows of cubes along the labeled edges tinted blue, so students see what was counted',
+      'Small, medium or large labels',
+    ],
+    faqs: [
+      {
+        q: 'How do I make a “how many more cubes fill the box?” question?',
+        a: 'Under Cubes drawn, choose Partly filled. The box is drawn as an outline with its bottom layer filled and a column of cubes up the front left corner. Fill more layers if you like; the panel says how many cubes are shown and how many fill the box.',
+      },
+      {
+        q: 'Can I label the edges in centimeters instead of cubes?',
+        a: 'Yes. Under Labels, choose Length and pick the unit. Each cube is then one unit long, so a 4-cube edge reads 4 cm. All three edges change together.',
+      },
+      {
+        q: 'How do I leave the height for students to find?',
+        a: 'Under Labels, pick Height under Left for students to find. It gets a blank line, or a question mark if you choose that, while the other edges keep their labels. Pick more than one edge if you like; the answer key gives each one.',
+      },
+      {
+        q: 'Why are some cubes blue?',
+        a: 'With Highlight the counted rows on, the row along the front, the row going back on the right and the column up the front left are tinted, so students can see which cubes give the length, width and height. Turn it off for plain cubes.',
+      },
+      {
+        q: 'Does it work out the volume?',
+        a: 'It says how many cubes fill the box in the settings panel, but never writes it on the figure, so the figure doesn’t give the answer away.',
+      },
+      {
+        q: 'Can it draw L-shaped solids or cube buildings?',
+        a: 'No. It draws one rectangular prism of whole cubes. For a box labeled only with its measures, use the Prism Generator.',
+      },
+    ],
+    imageAlt: 'A printable rectangular prism built of unit cubes, 5 by 3 by 4, its counted rows tinted blue and labeled 5 cubes, 3 cubes and 4 cubes, made with the Unit Cubes Generator',
+    educationalLevel: ['Elementary school', 'Middle school'],
   },
 
   'cylinder': {
@@ -1206,6 +1465,50 @@ export const COPY: Record<string, GeneratorCopy> = {
     educationalLevel: ['Middle school', 'High school', 'Pre-algebra', 'Algebra 1'],
   },
 
+  'tape-diagram': {
+    heading: 'Tape diagrams and bar models for word problems, ratios and equations',
+    intro: [
+      'The Tape Diagram Generator draws one or more tapes split into parts, each part labeled with a number, typed math like x or 3/4, a question mark, a blank line or nothing. Add a brace over or under any run of parts for a total, or down the right side across several tapes, drawn as a curly brace or as a box right against the tape, and shade parts and boxes in a light color or with hatching that still shows on a black-and-white copy.',
+      'It covers the tape diagrams from first grade word problems to seventh grade equations: part-part-whole with the total on a brace or in a bar above the parts, comparison tapes with the difference marked, ratio tapes of equal units, fractions and percents of an amount, fraction division in groups, and two tapes for an equation like 3x + 4 = x + 12. Type an equation and it builds the tapes for you.',
+    ],
+    settings: [
+      'One to five tapes, each with a name on its left and 1 to 24 parts',
+      'Each part’s label: a number, a fraction, a letter, ?, a blank line or nothing; and a light gray, blue or yellow shade, hatching, dots or cross-hatching',
+      'A thick line every few parts, for wholes split into fourths or groups like x + 9',
+      'Up to eight braces, over or under any parts of a tape or down the right side across tapes, each labeled, blank or unlabeled, and drawn as a curly brace or a shaded box against the tape',
+      'Parts drawn to scale from their numbers or all the same width; every tape on the same unit, or stretched to the same length',
+      'A letter, ? or empty part drawn at its real length when the braces settle it, or as long as you type; an equation or a blank line under the tapes; and small, medium or large labels',
+    ],
+    faqs: [
+      {
+        q: 'Does drawing to scale give away the answer?',
+        a: 'It can. When the braces settle a letter or ?, it’s drawn at its real length: 45 and ? under a brace of 120 draws ? as 75. When they don’t, it’s drawn as long as the average numbered part. Every part with the same letter is the same length. To keep the answer hidden, type a different length for it under Drawn lengths, or choose Equal parts.',
+      },
+      {
+        q: 'Can it make a tape diagram from an equation?',
+        a: 'Yes, for sums. Type an equation like 3x + 5 = 26, 45 + ? = 120 or 4(x + 9) = 76 and choose Build: you get one tape with a brace for the total. With letters on both sides, like 3x + 4 = x + 12, you get two tapes of the same length, one for each side. Subtraction isn’t built for you, but you can set up any tape by hand.',
+      },
+      {
+        q: 'How do I show fraction division like 3 1/2 ÷ 3/4?',
+        a: 'Make a tape of 16 parts with a thick line every 4 parts, so each whole is split into fourths. Shade the first 14 parts and put a brace over them for 3 1/2, then add braces under each group of 3 fourths, labeled 1, 2, 3 and 4, and one under the last 2 fourths labeled 2/3, so students see the partial group.',
+      },
+      {
+        q: 'How do I make a comparison tape with the difference marked?',
+        a: 'Add a second tape and name both tapes. On the shorter one, add a part for the difference, label it ?, and click it on the figure to shade it. Under Drawn lengths, give ? the size of the difference so both tapes end where they should.',
+      },
+      {
+        q: 'Can the total be a bar above the parts instead of a curly brace?',
+        a: 'Yes. Add a brace over the parts and set its style to Box: it’s drawn as a bar right against the tape, exactly as wide as the parts under it and as tall as the tape, with its label inside. Click it on the figure to shade it. Put it below the tape instead for the whole under its parts.',
+      },
+      {
+        q: 'Can I make blank tapes for students?',
+        a: 'Yes. Leave the parts empty, or click a part or brace on the figure and choose Blank line for a write-in line. One part with nothing in it is a plain tape for students to split up themselves.',
+      },
+    ],
+    imageAlt: 'A printable tape diagram: a tape split into a part labeled 45 and a shaded part labeled ?, with a brace over the whole tape labeled 120, made with the Tape Diagram Generator',
+    educationalLevel: ['Elementary school', 'Middle school', 'Pre-algebra'],
+  },
+
   'circle': {
     heading: 'Circle diagrams for circle theorems, arcs and sectors',
     intro: [
@@ -1246,6 +1549,47 @@ export const COPY: Record<string, GeneratorCopy> = {
     imageAlt: 'A printable circle with center O, a central angle of 120° and an inscribed angle x on the same arc, made with the Circle Generator',
     educationalLevel: ['High school', 'Geometry'],
   },
+  'unit-circle': {
+    heading: 'Unit circle charts, blank unit circles and angles in standard position',
+    intro: [
+      'The Unit Circle Generator draws the unit circle with a point at each special angle, labeled with its degrees, its radians and its coordinates (cos θ, sin θ), plus tan θ if you want it. Show the multiples of π/6, of π/4, both, or every 15°, all the way round or one quadrant at a time. Degrees and radians go inside the circle and coordinates outside, and the circle grows when the labels need more room, so a full chart stays readable.',
+      'For a quiz, make any kind of label blank, then click single labels on the figure to give some back, such as the four on the axes. Or switch to one angle and draw it in standard position: type it in degrees or in radians with π, negative to turn clockwise or past 360° for a spiral that makes the extra turns, and add its reference angle, its reference triangle with the side lengths, or the point where it meets a circle of any radius. You can also start from a point like (−3, 4) and the circle is drawn through it.',
+    ],
+    settings: [
+      'The full unit circle or one angle in standard position',
+      'Which special angles: multiples of π/6, multiples of π/4, both, or every 15°, in all four quadrants or one',
+      'Degrees, radians, coordinates and tan θ, each shown, blank or hidden, and any single label switched by clicking it',
+      'Spokes out to each point, and the reference triangles down to the x-axis',
+      'One angle typed in degrees or radians, or drawn through a point (x, y), on a circle of radius 1 or any radius, or on axes with no circle',
+      'The angle, its reference angle and the point labeled with a measure, a letter like θ, a blank or nothing',
+      'The reference triangle as an outline or shaded, its sides labeled with lengths, x, y and r, or blanks, and its other angle',
+      'Axis names, a tick at every whole number, quadrant numbers I to IV, the words initial side and terminal side, and small, medium or large labels',
+    ],
+    faqs: [
+      {
+        q: 'How do I make a blank unit circle for students to fill in?',
+        a: 'Set Degrees, Radians and Coordinates to Blank under Labels. Each label becomes a blank line, and each pair of coordinates becomes ( ___ , ___ ). To give students a few to start from, click those labels on the figure, like the ones at 0°, 90°, 180° and 270°, and they’re written in again.',
+      },
+      {
+        q: 'Can I show only the π/4 angles, or only one quadrant?',
+        a: 'Yes. Under Angles pick π/6, π/4, both, or every 15°, and under Quadrants pick one quadrant. A single quadrant with Reference triangles turned on shows how the 30-60-90 and 45-45-90 triangles give the coordinates.',
+      },
+      {
+        q: 'How do I draw a negative angle or an angle bigger than 360°?',
+        a: 'Choose One angle and type it, like −120 or 405, or 13π/6 in radians. A negative angle’s arrow turns clockwise, and an angle past a full turn gets a spiral arrow that makes every turn, so students can see it’s coterminal with the angle under 360°.',
+      },
+      {
+        q: 'Can the circle have a radius other than 1?',
+        a: 'Yes. Type any radius, and the point on the terminal side is labeled with its coordinates, worked out exactly where they can be, like (5√3/2, 5/2). Or choose A point and type its x and y, like −3 and 4: the circle goes through it, with a radius of 5.',
+      },
+      {
+        q: 'How is tan θ written where it’s undefined?',
+        a: 'At 90° and 270° tan θ is written as undefined. Everywhere else it’s an exact value with the root in the numerator, like √3/3 rather than 1/√3.',
+      },
+    ],
+    imageAlt: 'A printable unit circle chart with every special angle in degrees and radians and its coordinates, made with the Unit Circle Generator',
+    educationalLevel: ['High school', 'Algebra 2', 'Precalculus', 'Trigonometry'],
+  },
   'length-reading': {
     heading: 'Ruler figures for measuring length',
     intro: [
@@ -1279,6 +1623,46 @@ export const COPY: Record<string, GeneratorCopy> = {
       },
     ],
     imageAlt: 'A printable 6 inch ruler marked in quarter inches with a metal cylinder lying along it and a magnified view of its right end, made with the Length Reading Generator',
+    educationalLevel: ['Elementary school', 'Middle school'],
+  },
+  protractor: {
+    heading: 'Protractor figures for measuring and drawing angles',
+    intro: [
+      'The Protractor Generator draws an angle with a 180° protractor laid over it, its center on the vertex and its baseline on the first ray. You type the angle in whole degrees and pick where the first ray lies: on the right-hand 0, on the left-hand 0, where students have to read the outer scale (130°, not 50°), or at any reading, so they read both rays and subtract.',
+      'Teachers use it for 4th grade angle measurement and middle school geometry: reading a protractor, naming ∠ABC from lettered points, adding adjacent angles, and drawing an angle of a given size from a ray with the protractor already in place. The answer key prints the angle, and the readings it comes from.',
+    ],
+    settings: [
+      'The angle, 1° to 179°, typed or picked at random, to measure or to draw',
+      'The first ray on the right-hand 0, the left-hand 0 or any reading, and the whole figure turned off level',
+      'A second angle beside the first, sharing a ray, for adjacent angles',
+      'Two scales (inner and outer) or one, marked every 1°, 5° or 10° and numbered every 10°, 30° or 90°',
+      'Rays that stop at the edge or run past it, with arrows, dots or plain ends',
+      'Click an angle on the figure to give it an arc with a letter, an expression or its measure, each angle its own, or click the vertex or a ray’s end for lettered points',
+      'Small, medium or large labels, a chart title, and an answer key line',
+    ],
+    faqs: [
+      {
+        q: 'Can I make questions where students have to pick the right scale?',
+        a: 'Yes. Put the first ray on the left-hand 0 with two scales. The angle opens to the left, so it’s read on the outer scale, and the inner scale shows the wrong answer, 180° minus it. The answer key says which scale it’s read on.',
+      },
+      {
+        q: 'Can neither ray be on 0?',
+        a: 'Yes. Choose Any reading and type where the first ray sits, such as 30°. Students read both rays and subtract, and the answer key gives both readings as well as the angle.',
+      },
+      {
+        q: 'How do I make a “draw an angle of 65°” question?',
+        a: 'Choose Draw the angle. Only the first ray is drawn, with the protractor already on it, and students mark the angle and draw the second ray. The answer key says which reading on which scale the second ray goes through.',
+      },
+      {
+        q: 'Is there an easier protractor for beginners?',
+        a: 'Yes. Under Protractor and rays, choose One scale with marks every 5° or 10°, and keep the angle on a mark. The single row of numbers counts from the 0 the first ray is on, so there’s no second row to confuse.',
+      },
+      {
+        q: 'Are the angles exact?',
+        a: 'Yes. Every ray is drawn exactly at its reading, to the whole degree, so the angle students measure is the one you typed. An angle that isn’t a multiple of the smallest marks falls between them, for estimating.',
+      },
+    ],
+    imageAlt: 'A printable 180° protractor with two scales laid over a 65° angle, its first ray on the right-hand 0, made with the Protractor Generator',
     educationalLevel: ['Elementary school', 'Middle school'],
   },
 }

@@ -8,9 +8,12 @@
   import type { PlacedLabel, ShapeLayout, Vec } from './layout.js'
   import { INK, type LineStyle, type Offset } from './parts.js'
 
+  /** A circle drawn on the shape, such as one through its corners. */
+  type Circle = { at: Vec; r: number; style: LineStyle }
+
   let {
     figure, svg = $bindable(), label, onmove = null,
-  }: { figure: ShapeLayout; svg?: SVGSVGElement; label: string; onmove?: ((part: string, offset: Offset) => void) | null } = $props()
+  }: { figure: ShapeLayout & { circles?: Circle[] }; svg?: SVGSVGElement; label: string; onmove?: ((part: string, offset: Offset) => void) | null } = $props()
 
   let drag: { id: number; x: number; y: number; l: PlacedLabel } | null = null
   let frozen = $state<ShapeLayout['frame'] | null>(null)
@@ -54,6 +57,12 @@
   {#each figure.extensions as [p, q]}
     <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={INK} stroke-width="1.6" stroke-dasharray="6 5" />
   {/each}
+  {#each figure.circles ?? [] as c}
+    <circle
+      cx={c.at[0].toFixed(1)} cy={c.at[1].toFixed(1)} r={c.r.toFixed(1)} fill="none" stroke={INK} stroke-width={c.style === 'dotted' ? 2.4 : 1.8}
+      stroke-dasharray={DASH[c.style]} stroke-linecap={c.style === 'dotted' ? 'round' : 'butt'}
+    />
+  {/each}
   {#each figure.lines as h}
     <line
       x1={h.from[0]} y1={h.from[1]} x2={h.to[0]} y2={h.to[1]} stroke={INK} stroke-width={h.style === 'dotted' ? 2.4 : 1.8}
@@ -83,11 +92,20 @@
       aria-label={onmove ? 'Drag to move this label' : undefined}
     >
       {#if onmove}<rect x="-3" y={-l.box.asc - 3} width={l.box.w + 6} height={l.box.asc + l.box.desc + 6} fill="transparent" />{/if}
+      <!-- Every halo first, then the ink, so a halo never cuts a square root's or fraction's bar. -->
       {#each l.box.items as it}
         {#if it.kind === 'text'}
           <text
             x={it.x.toFixed(1)} y={it.y.toFixed(1)} font-family={SERIF} font-size={it.size} font-style={it.italic ? 'italic' : undefined}
-            fill={INK} stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"
+            fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" xml:space="preserve" aria-hidden="true"
+          >{it.text}</text>
+        {/if}
+      {/each}
+      {#each l.box.items as it}
+        {#if it.kind === 'text'}
+          <text
+            x={it.x.toFixed(1)} y={it.y.toFixed(1)} font-family={SERIF} font-size={it.size} font-style={it.italic ? 'italic' : undefined}
+            fill={INK} xml:space="preserve"
           >{it.text}</text>
         {:else if it.kind === 'line'}
           <line x1={it.x1} y1={it.y1} x2={it.x2} y2={it.y2} stroke={INK} stroke-width={it.width} />

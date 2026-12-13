@@ -15,10 +15,14 @@ import { buildPlot } from './box-plot/boxplot.js'
 import * as box from './box-plot/settings.js'
 import { buildPlot as buildDotPlot } from './dot-plot/dotplot.js'
 import * as dot from './dot-plot/settings.js'
+import { buildDouble } from './double-number-line/layout.js'
+import * as dnl from './double-number-line/settings.js'
 import { buildScatter } from './scatter-plot/scatter.js'
 import { buildSegments } from './segment-addition/layout.js'
 import * as segment from './segment-addition/settings.js'
 import * as scatter from './scatter-plot/settings.js'
+import { buildTapes } from './tape-diagram/layout.js'
+import * as tape from './tape-diagram/settings.js'
 import { buildCumulative } from './cumulative-frequency/layout.js'
 import * as cumulative from './cumulative-frequency/settings.js'
 import { buildGraph } from './coordinate-grid/graph.js'
@@ -31,13 +35,22 @@ import { buildDiagram } from './mapping-diagram/layout.js'
 import * as mapping from './mapping-diagram/settings.js'
 import { buildTable } from './two-way-table/layout.js'
 import * as twoWay from './two-way-table/settings.js'
+import { buildUnitCircle } from './unit-circle/layout.js'
+import { readAngle } from './unit-circle/read.js'
+import * as unitCircle from './unit-circle/settings.js'
 import { buildTable as buildValues } from './table-of-values/layout.js'
 import * as values from './table-of-values/settings.js'
 import { buildPieChart } from './pie-chart/layout.js'
+import { buildProtractor } from './protractor/layout.js'
+import { answerLine as protractorAnswer, protractorSettings } from './protractor/settings.js'
 import * as pie from './pie-chart/settings.js'
+import { buildPolar } from './polar-graph/layout.js'
+import * as polar from './polar-graph/settings.js'
 import { buildQuadrilateral } from '$lib/shapes/quadrilateral/layout.js'
 import { readQuadrilateral } from '$lib/shapes/quadrilateral/settings.js'
 import { family as kite } from './kite/family.js'
+import { drawNetwork } from '$lib/editors/network-diagram/figure.js'
+import { EXAMPLES as NETWORKS } from '$lib/editors/network-diagram/network.js'
 import { family as parallelogram } from './parallelogram/family.js'
 import { family as rectangle } from './rectangle/family.js'
 import { buildAngles } from './angles/layout.js'
@@ -47,14 +60,22 @@ import * as parallel from './parallel-lines/settings.js'
 import { buildPolygon } from './regular-polygon/layout.js'
 import * as polygon from './regular-polygon/settings.js'
 import { family as trapezoid } from './trapezoid/family.js'
+import { buildSimilar } from './similar-figures/layout.js'
+import * as similar from './similar-figures/settings.js'
 import { buildTriangle } from './triangle/layout.js'
+import { buildCenters } from './triangle-centers/layout.js'
+import * as centers from './triangle-centers/settings.js'
 import * as triangle from './triangle/settings.js'
+import { buildPairFigure } from './congruent-triangles/layout.js'
+import * as congruent from './congruent-triangles/settings.js'
 import { buildStemAndLeaf } from './stem-and-leaf/layout.js'
 import * as stem from './stem-and-leaf/settings.js'
 import { buildTree } from './tree-diagram/layout.js'
 import * as tree from './tree-diagram/settings.js'
 import { buildCurve } from './normal-curve/layout.js'
 import * as normal from './normal-curve/settings.js'
+import { buildCubes } from './unit-cubes/layout.js'
+import * as cubes from './unit-cubes/settings.js'
 import { buildVenn } from './venn-diagram/layout.js'
 import * as venn from './venn-diagram/settings.js'
 
@@ -142,6 +163,36 @@ const TRIANGLE = [
   'A=20',
 ]
 
+const CONGRUENT = [
+  '',
+  'copyFlip=0&copyTurn=180&S12Label1=text&S12Text1=2x%2B4&S12Label2=text&S12Text2=3x-1&S31Label1=measure&A1Label2=measure&note=1',
+  'layout=shared&a1=&s12=5&s23=6&s31=9&shortcut=SSS&copyFlip=0&free=1',
+  'layout=vertical&a1=&s12=&a3=55&s23=5&s31=6&copyFlip=0&free=1&A3Label1=measure',
+  'layout=parallel&a1=30&a2=100&s12=6&s31=&shortcut=ASA&S12Arrows=1&copyFlip=0&rotate=20',
+  'layout=parallelogram&a1=65&s12=8&s31=5&S12Arrows=1&S31Arrows=2&copyFlip=0&free=1&S23Label1=text&S23Text1=d',
+  'layout=overlap&a1=40&s12=9&s31=5&copyFlip=0&free=1&PLabel1=measure&PLabel2=measure&unit=cm',
+  'layout=right&a1=&a3=90&s12=10&s31=6&shortcut=HL&copyFlip=0&copyTurn=90&name4=P&name5=Q&name6=R',
+  'shortcut=custom&S23Marks=3&A2Marks=2&A3Marks=1&marks=0&labelSize=large&flip=1',
+  'a1=50&a2=60&a3=70&s12=&s31=&S12Label1=measure',
+  'layout=overlap&s12=4',
+  'a1=abc',
+]
+
+const CENTERS = [
+  '',
+  'spokes=1&circle=1&cALabel=text&cAText=4x-8&cBLabel=text&cBText=3x%2B2&ABaLabel=measure',
+  'A=25&B=30&reach=center&circle=1&circumName=O&pointAB=',
+  'A=&B=90&AB=6&BC=8&circle=1&reach=center',
+  'center=incenter&circle=1&spokes=1&oABLabel=text&oABText=5x-1&cALabel=measure&unit=cm',
+  'center=incenter&reach=center&marks=0&flip=1&rotate=30',
+  'center=centroid&cALabel=text&cAText=3x%2B8&oBCLabel=text&oBCText=x%2B6&labelSize=large',
+  'center=orthocenter&A=30&B=35&hALabel=measure',
+  'center=orthocenter&A=&B=90&AB=3&BC=4',
+  'center=midsegment&mABLabel=text&mABText=x%2B6&ABLabel=text&ABText=3x-2',
+  'center=midsegment&midsegment=all&base=BC&moved=mAB%3A4%2C-6%3Bo%3A0%2C3',
+  'A=60&B=60&C=60&AB=',
+]
+
 const QUADRILATERALS = {
   rectangle: [
     '',
@@ -208,6 +259,40 @@ const ANGLES = [
   lines(['r', 'r1|dir=0'], ['r', 'r2|dir=180'], ['a', 'r1+~r2+|label=measure']),
   lines(['r', 'r1|dir=0|twoSided=1'], ['r', 'r2|dir=180']),
 ]
+
+const UNIT_CIRCLE = [
+  '',
+  'family=fifteen&tan=show&labelSize=large',
+  'family=fourths&quadrant=2&radians=hide&spokes=0&triangles=1',
+  'degrees=blank&radians=blank&coords=blank&switch=d0|r0|c0|d90',
+  'quadrant=4&family=sixths&coords=hide&axisLabels=0',
+  'view=angle&refLabel=measure&triangle=shaded&otherAngle=1',
+  'view=angle&from=point&angleLabel=text&pointLabel=both&triangle=outline&ticks=1&sides=letters',
+  'view=angle&theta=13pi%2F6&circle=0&sideNames=1&pointLabel=none',
+  'view=angle&theta=-120&quadrantNames=1&refLabel=text&pointLabel=blank&radius=2',
+  'view=angle&theta=90&refLabel=measure&triangle=shaded',
+  'view=angle&theta=abc',
+]
+
+/** A unit circle drawing with numbers to a tenth and each label as its text, so its snapshot stays readable. */
+function briefCircle(q: string) {
+  const s = unitCircle.settingsFromParams(params(q))
+  const d = buildUnitCircle(s)
+  const round = (v: unknown): unknown => (typeof v === 'number' ? Math.round(v * 10) / 10 : Array.isArray(v) ? v.map(round) : v)
+  const text = (items: { kind: string; text?: string }[]) => items.map((i) => (i.kind === 'text' ? i.text : i.kind === 'line' ? '_' : '√')).join('')
+  return {
+    query: unitCircle.settingsToQuery(s),
+    problems: s.view === 'angle' ? readAngle(s).problems : {},
+    frame: d.frame,
+    circle: d.circle,
+    lines: { axes: round(d.axes), spokes: round(d.spokes), strong: round(d.strong), dashed: round(d.dashed), ticks: d.ticks.length },
+    marks: { arcs: d.arcs, squares: round(d.squares), shades: d.shades, turn: d.turn && round(d.turn.points.at(-1)) },
+    dots: round(d.dots),
+    labels: d.labels.map((l) => [l.part, text(l.box.items), round(l.cx), round(l.cy)]),
+    picks: d.picks.map((p) => p.key),
+    alt: d.alt,
+  }
+}
 
 const data = (...rows: string[]) => rows.map((r) => `data=${encodeURIComponent(r)}`).join('&')
 
@@ -368,6 +453,18 @@ describe('coordinate grid', () => {
   })
 })
 
+const POLAR = [
+  '',
+  'unit=both&rings=6&ringStep=0.5',
+  'unit=degrees&spokes=36&angleLabels=third&sector=quarter&ringSide=up&gridlines=bold',
+  `rings=3&rGraph=beside&${eq('r=1+2cos(theta)|color=blue|dir=end')}`,
+  `rings=4&angleLabels=axes&sector=half&${eq('r=4cos(3theta)|color=red|dir=along', 'theta=pi/3|line=dashed')}`,
+  `rings=3&ringSide=up&rGraph=beside&${eq('r^2=9cos(2theta)')}`,
+  `unit=degrees&rings=4&${eq('A(3,60),C(4,225)|point=cross|names=coords', 'B(-2,30)|color=blue|guide=polar', 'D(9,10)')}`,
+  `title=Converting&titleMode=text&labelSize=large&${eq('P(4,pi/6)|names=coords|guide=triangle', 'Q(-3,3pi/4)|guide=triangle')}`,
+  `ringStep=2&ringEvery=2&spokes=8&angleLabels=all&gridlines=none&${eq('r=theta,0<=theta<=4pi|dir=end', 'r=sec(theta)', 'y=2x')}`,
+]
+
 const DOT = [
   '',
   'data=3%2C4%2C4%2C5%2C5%2C5%2C7',
@@ -397,6 +494,20 @@ describe('box plot', () => {
   })
 })
 
+describe('polar graph', () => {
+  test.each(POLAR)('%s', (q) => {
+    const s = polar.settingsFromParams(params(q))
+    expect({ query: polar.settingsToQuery(s), graph: buildPolar(s) }).toMatchSnapshot()
+  })
+})
+
+describe('double number line', () => {
+  test.each(DOUBLE)('%s', (q) => {
+    const s = dnl.settingsFromParams(params(q))
+    expect({ query: dnl.settingsToQuery(s), read: dnl.readLines(s), figure: buildDouble(s) }).toMatchSnapshot()
+  })
+})
+
 describe('dot plot', () => {
   test.each(DOT)('%s', (q) => {
     const s = dot.settingsFromParams(params(q))
@@ -404,6 +515,18 @@ describe('dot plot', () => {
     expect({ query: dot.settingsToQuery(s), stacks, problems, plot: buildDotPlot(s) }).toMatchSnapshot()
   })
 })
+
+const DOUBLE = [
+  '',
+  'mark=4',
+  'label1=blue+paint+%28cups%29&step1=3&show1=nnnbxb&label2=yellow+paint+%28cups%29&step2=5&show2=nnbnbx&intervals=5',
+  'label1=cost+%28%24%29&step1=7&format1=money&show1=nbxxnx&label2=tickets&step2=1&intervals=5&markStyle=ring&mark=1',
+  'label1=percent&step1=10&format1=percent&show1=nxxxxxxxxxnxxxn&label2=cost+%28%24%29&step2=2&format2=money&show2=nxxxxxxxxxqxxxn&intervals=14&answers=true&markStyle=ring&mark=10',
+  'lines=3&label1=fraction&step1=1%2F4&show1=nnbnn&label2=decimal&step2=0.25&show2=nbnbn&label3=percent&step3=25&format3=percent&show3=nnnbn&markStyle=ring&mark=3',
+  'lines=3&step1=1%2F3&show1=bbbb&answers=true&mark=0,2&startCap=triangle&endCap=circle&labelSize=large',
+  'label1=&label2=&start1=x&step2=-1&intervals=20&show2=qqqq',
+  'label1=cost+%28%24%29&step1=1250&format1=money&label2=hours&step2=0.25&intervals=20&show1=nbnq&answers=true&mark=3',
+]
 
 const SCATTER = [
   '',
@@ -422,6 +545,24 @@ describe('scatter plot', () => {
     const s = scatter.settingsFromParams(params(q))
     const { points, problems, line, r } = scatter.readScatter(s)
     expect({ query: scatter.settingsToQuery(s), points, problems, line, r, plot: buildScatter(s) }).toMatchSnapshot()
+  })
+})
+
+const TAPE = [
+  '',
+  'tape=Ava&part=75&tape=Ben&part=45%7Ctape%3D1&part=%253F%7Ctape%3D1%7Cdashed%3D1&brace=&size=%253F%7C30',
+  'scale=equal&tape=Boys&part=&part=&tape=Girls&part=%7Ctape%3D1&part=%7Ctape%3D1&part=%7Ctape%3D1&brace=0-1%7Cside%3Dright%7Clabel%3D40&size=',
+  'tape=%7Cgroup%3D4&part=%7Cshade%3Dgray&part=%7Cshade%3Dgray&part=%7Cshade%3Dgray&part=%7Cshade%3Dgray&part=%7Cshade%3Dgray&part=%7Cshade%3Dgray&part=&part=&brace=0-5%7Clabel%3D1%25201%252F2&brace=0-2%7Cside%3Dbelow%7Clabel%3D1&brace=3-5%7Cside%3Dbelow%7Clabel%3D2&size=',
+  'caption=3x%2B4%3Dx%2B12&tape=&part=x&part=x&part=x&part=4&tape=&part=x%7Ctape%3D1&part=12%7Ctape%3D1&brace=&size=x%7C4',
+  'scale=equal&align=width&captionMode=blank&labelSize=large&tape=Before&part=&part=&part=&tape=&part=3%25201%252F2%7Ctape%3D1%7Cmode%3Dblank%7Cshade%3Ddots&part=x%7Ctape%3D1%7Cshade%3Dcross%7Cdashed%3D1&brace=0-1%7Cside%3Dbelow%7Ctape%3D1&brace=0-1%7Cside%3Dright%7Clabel%3Da%7Cmode%3Dblank&size=',
+  'tape=A&part=x%7Ctape%3D7&brace=5-9&scale=wide&size=x%7Cbig',
+  'tape=&part=1%25201%252F2%7Cshade%3Dblue&part=%253F&brace=0-1%7Clabel%3D3%25203%252F4%7Cstyle%3Dbox%7Cshade%3Dblue&brace=0-1%7Cside%3Dbelow%7Clabel%3Dtotal&brace=0-0%7Cside%3Dright%7Clabel%3Dall%7Cstyle%3Dbox&size=',
+]
+
+describe('tape diagram', () => {
+  test.each(TAPE)('%s', (q) => {
+    const s = tape.settingsFromParams(params(q))
+    expect({ query: tape.settingsToQuery(s), figure: buildTapes(s) }).toMatchSnapshot()
   })
 })
 
@@ -579,6 +720,49 @@ describe('triangle', () => {
   })
 })
 
+describe('congruent triangles', () => {
+  test.each(CONGRUENT)('%s', (q) => {
+    const s = congruent.settingsFromParams(params(q))
+    const read = congruent.readPair(s)
+    const figure = read.pair ? buildPairFigure(s, read as typeof read & { pair: NonNullable<typeof read.pair> }) : null
+    expect({ query: congruent.settingsToQuery(s), read, figure }).toMatchSnapshot()
+  })
+})
+
+describe('triangle centers', () => {
+  test.each(CENTERS)('%s', (q) => {
+    const s = centers.settingsFromParams(params(q))
+    const read = centers.readTriangle(s)
+    const figure = read.triangle ? buildCenters(s, read.triangle, read.given) : null
+    expect({ query: centers.settingsToQuery(s), read, figure }).toMatchSnapshot()
+  })
+})
+
+const SIMILAR = [
+  '',
+  'copyFlip=1&copyTurn=30&swap=1&labelSize=large',
+  'shape=trapezoid&k=3&toScale=0',
+  'shape=rectangle&k=1&PQTicks=1&ABTicks=1',
+  'layout=nested',
+  'layout=nested&k=2%2F5&ADLabel=measure&ABLabel=measure&BDLabel=measure&CALabel=text&CAText=2x%2B3&moved=AB%3A4%2C-6',
+  'layout=bowtie&rotate=90&aBLabel=text&aBText=y',
+  'layout=altitude&toScale=0&AD=1&BD=20&aALabel=measure',
+  'layout=shadow&flip=1&rayStyle=solid',
+  'layout=shadow&shared=1&SRLabel=measure&SPLabel=measure&aRLabel=measure',
+  'layout=mirror&unit=m&round=2',
+  'layout=nested&k=1',
+  'AB=1&BC=1&CA=5',
+]
+
+describe('similar figures', () => {
+  test.each(SIMILAR)('%s', (q) => {
+    const s = similar.settingsFromParams(params(q))
+    const read = similar.readSimilar(s)
+    const figure = read.base && read.k ? buildSimilar(s, read.base, read.k) : null
+    expect({ query: similar.settingsToQuery(s), read, figure }).toMatchSnapshot()
+  })
+})
+
 describe('regular polygon', () => {
   test.each(POLYGON)('%s', (q) => {
     const s = polygon.settingsFromParams(params(q))
@@ -604,6 +788,35 @@ describe('angles', () => {
   })
 })
 
+const PROTRACTOR = [
+  '',
+  'angle=130&start=left&label=text',
+  'angle=75&start=any&from=30&label=text&text1=y',
+  'angle=120&scales=one&marks=5',
+  'angle=143&points=1&past=0&cap=line',
+  'angle=48&next=77&points=1&p1=F&vertex=G&p2=D&p3=K',
+  'mode=draw&angle=65&turn=20&points=1&p1=R&vertex=Q&titleMode=text&title=Draw',
+  'angle=40&start=left&scales=one&marks=10&numbers=30&label=measure&labelSize=large&cap=circle',
+  'angle=500&start=sideways&from=-4&next=90&turn=999&marks=3',
+]
+
+describe('protractor', () => {
+  test.each(PROTRACTOR)('%s', (q) => {
+    const s = protractorSettings.fromParams(params(q))
+    // What can be clicked is left to the protractor's own tests.
+    const { pick: _, ...figure } = buildProtractor(s)
+    // The marks and numbers by count and text, as their places follow from the protractor's own tests.
+    const numbers = figure.numbers.map((n) => `${n.row} ${n.text} ${n.rotate}°`)
+    expect({ query: protractorSettings.toQuery(s), answer: protractorAnswer(s), figure: { ...figure, ticks: figure.ticks.length, numbers } }).toMatchSnapshot()
+  })
+})
+
+describe('unit circle', () => {
+  test.each(UNIT_CIRCLE)('%s', (q) => {
+    expect(briefCircle(q)).toMatchSnapshot()
+  })
+})
+
 describe('3D shape', () => {
   test.each(SHAPE)('%s', (q) => {
     const kind = shape.settingsFor(shape.kindOf(params(q).get('shape')))
@@ -614,12 +827,37 @@ describe('3D shape', () => {
   })
 })
 
+describe('unit cubes', () => {
+  test.each([
+    '',
+    'length=5&height=4&highlight=1',
+    'height=5&fill=layers&highlight=1',
+    'length=5&width=4&fill=layers&layers=2&column=0&heightLabel=blank',
+    'length=6&height=4&fill=edges&highlight=1&labelSize=large',
+    'width=2&lengthLabel=length&widthLabel=length&heightLabel=none&unit=in',
+    'length=1&width=1&height=1&fill=edges',
+    'length=10&width=2&height=1&highlight=1',
+    'labels=length&unit=in&blank=width,height&missing=question',
+    'labels=none&blank=height&missing=question',
+  ])('%s', (q) => {
+    const s = cubes.settingsFromParams(params(q))
+    expect({ query: cubes.settingsToQuery(s), figure: buildCubes(s) }).toMatchSnapshot()
+  })
+})
+
 describe('net', () => {
   test.each(NET)('%s', (q) => {
     const s = netSettings.settingsFromParams(params(q))
     const read = readNet(s)
     const figure = read.values ? buildNet(s, { ...read, values: read.values }) : null
     expect({ query: netSettings.settingsToQuery(s), read, figure }).toMatchSnapshot()
+  })
+})
+
+// An editor keeps no settings in the address, so its cases are its examples.
+describe('network diagram editor', () => {
+  test.each(NETWORKS.map((ex) => ex.id))('%s', (id) => {
+    expect(drawNetwork(NETWORKS.find((ex) => ex.id === id)!.network, 'medium')).toMatchSnapshot()
   })
 })
 

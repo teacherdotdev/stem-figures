@@ -12,8 +12,11 @@ import { partName, radiusOf, readShape } from '$lib/generators/3d-shape/solve'
 import * as barGraph from '$lib/generators/bar-graph/settings'
 import * as boxPlot from '$lib/generators/box-plot/settings'
 import * as dotPlot from '$lib/generators/dot-plot/settings'
+import * as doubleLine from '$lib/generators/double-number-line/settings'
 import { circleAnswer } from '$lib/generators/circle/answer'
 import * as circle from '$lib/generators/circle/settings'
+import { pairAnswer } from '$lib/generators/congruent-triangles/answer'
+import * as congruent from '$lib/generators/congruent-triangles/settings'
 import { buildCumulative } from '$lib/generators/cumulative-frequency/layout'
 import * as cumulative from '$lib/generators/cumulative-frequency/settings'
 import { parseEquation, readEquations } from '$lib/generators/coordinate-grid/equations'
@@ -24,6 +27,10 @@ import { lengthSettings, answerLine as lengthAnswer } from '$lib/generators/leng
 import * as mapping from '$lib/generators/mapping-diagram/settings'
 import { buildPieChart, hiddenText } from '$lib/generators/pie-chart/layout'
 import * as pieChart from '$lib/generators/pie-chart/settings'
+import { protractorSettings, answerLine as protractorAnswer } from '$lib/generators/protractor/settings'
+import { buildPolar } from '$lib/generators/polar-graph/layout'
+import { piecesOf, readRow } from '$lib/generators/polar-graph/polar'
+import * as polar from '$lib/generators/polar-graph/settings'
 import type { Interval } from '$lib/generators/number-line/inequality'
 import { buildCurve } from '$lib/generators/normal-curve/layout'
 import { areaOf, unfold } from '$lib/generators/net/layout'
@@ -36,14 +43,23 @@ import { family as rectangleFamily } from '$lib/generators/rectangle/family'
 import * as polygon from '$lib/generators/regular-polygon/settings'
 import * as scatter from '$lib/generators/scatter-plot/settings'
 import * as segment from '$lib/generators/segment-addition/settings'
+import { answerLines as similarLines } from '$lib/generators/similar-figures/answer'
+import * as similar from '$lib/generators/similar-figures/settings'
 import { show as showLength, solve as solveSegments } from '$lib/generators/segment-addition/solve'
 import { describeCorrelation, leastSquares } from '$lib/stats/regression'
 import * as stemAndLeaf from '$lib/generators/stem-and-leaf/settings'
 import * as tableOfValues from '$lib/generators/table-of-values/settings'
+import * as tapeDiagram from '$lib/generators/tape-diagram/settings'
 import { family as trapezoidFamily } from '$lib/generators/trapezoid/family'
 import * as tree from '$lib/generators/tree-diagram/settings'
 import * as triangle from '$lib/generators/triangle/settings'
+import { buildCenters } from '$lib/generators/triangle-centers/layout'
+import * as centers from '$lib/generators/triangle-centers/settings'
 import * as twoWay from '$lib/generators/two-way-table/settings'
+import { answerLines as unitCubesAnswer } from '$lib/generators/unit-cubes/layout'
+import * as unitCubes from '$lib/generators/unit-cubes/settings'
+import { unitCircleAnswer } from '$lib/generators/unit-circle/answer'
+import * as unitCircle from '$lib/generators/unit-circle/settings'
 import * as venn from '$lib/generators/venn-diagram/settings'
 import * as shapeParts from '$lib/shapes/parts'
 import * as quadKinds from '$lib/shapes/quadrilateral/kinds'
@@ -108,6 +124,30 @@ function gridAnswer(s: SettingsById['coordinate-grid']): ExampleDetails['answer'
   return out.length ? { heading: 'Answer key', lines: out } : null
 }
 
+/** A polar graph's rows: each point in x and y too (where a negative r puts it), and the θ range each curve is drawn over. */
+function polarAnswer(s: SettingsById['polar-graph']): ExampleDetails['answer'] {
+  const unit = polar.angleUnit(s)
+  const notes = buildPolar(s).notes
+  const angle = (t: number) => (unit === 'degrees' ? niceText(t / (Math.PI / 180), 'degree') : niceText(t, 'pi'))
+  const two = (v: number) => fmt(Math.round(v * 100) / 100)
+  const out = s.equations.flatMap((row, i) => {
+    const read = readRow(row.text, unit)
+    if (!read) return []
+    if (notes[i]) throw new Error(`The polar graph example can’t draw ${row.text}: ${notes[i]}`)
+    const text = mathText(row.text.replace(/theta/g, 'θ'))
+    if (read.points) {
+      return read.points.map((p) => {
+        const away = p.r < 0 ? `, plotted at ${angle((p.t + Math.PI) % (2 * Math.PI))} since r is negative` : ''
+        return `${p.name ?? ''}(${fmt(p.r)}, ${angle(p.t)}): x = ${two(p.r * Math.cos(p.t))}, y = ${two(p.r * Math.sin(p.t))}${away}`
+      })
+    }
+    if (read.line !== undefined) return [`${text}: a line through the pole`]
+    const range = piecesOf(read.curve!)[0].range
+    return [`${text}: drawn for ${angle(range.from)} ≤ θ ≤ ${angle(range.to)}`]
+  })
+  return out.length ? { heading: 'Answer key', lines: out } : null
+}
+
 /** A set of numbers in interval notation: [−2, ∞), (−3, 4], {2}. */
 function intervalText(set: Interval[], numbering: Parameters<typeof niceText>[1]) {
   const end = (v: number) => (v === Infinity ? '∞' : v === -Infinity ? '−∞' : niceText(v, numbering))
@@ -160,6 +200,42 @@ function triangleAnswer(s: SettingsById['triangle']): ExampleDetails['answer'] {
     out.push(`Area = ${shapeParts.roundTo(area, s.round)}${squared(s)}`)
   }
   return { heading: 'Answer key', lines: out }
+}
+
+function triangleCentersAnswer(s: SettingsById['triangle-centers']): ExampleDetails['answer'] {
+  const read = centers.readTriangle(s)
+  const t = read.triangle
+  if (!t) throw new Error(`The triangle centers example makes no triangle: ${read.problem ?? 'a measure can’t be read'}`)
+  const name = (v: 'A' | 'B' | 'C') => s[`name${v}`].trim() || v
+  const length = lengthIn(s)
+  const { lengths } = buildCenters(s, t, read.given)
+  const widest = Math.max(t.angles.A, t.angles.B, t.angles.C)
+  const kind = Math.abs(widest - 90) < 1e-6 ? 'right' : widest > 90 ? 'obtuse' : 'acute'
+  const o = centers.centerName(s) || 'the center'
+  const where = kind === 'acute' ? 'inside the triangle' : kind === 'right' ? (s.center === 'circumcenter' ? 'at the middle of the hypotenuse' : 'at the right angle’s corner') : 'outside the triangle'
+  const lines = [`The triangle is ${kind}.`]
+  const sized = (id: centers.Segment) => (t.sized && lengths[id] !== undefined ? length(lengths[id]!) : null)
+  if (s.center === 'circumcenter') {
+    lines.push(`${o} is ${where}, the same distance from every corner.`)
+    const r = sized('cA') ?? (t.sized ? length(t.sides.BC / (2 * Math.sin((t.angles.A * Math.PI) / 180))) : null)
+    if (r) lines.push(`${o}${name('A')} = ${o}${name('B')} = ${o}${name('C')} = ${r}`)
+  } else if (s.center === 'incenter') {
+    lines.push(`${o} is inside the triangle, the same distance from every side.`)
+    const area = 0.5 * t.sides.AB * t.sides.CA * Math.sin((t.angles.A * Math.PI) / 180)
+    if (t.sized) lines.push(`Distance from ${o} to each side = ${length((2 * area) / (t.sides.AB + t.sides.BC + t.sides.CA))}`)
+  } else if (s.center === 'centroid') {
+    lines.push(`${o} is inside the triangle, two thirds of the way along each median: the part from the corner is twice the part to the midpoint.`)
+    const [long, short] = [sized('cA'), s.reach === 'side' ? sized('oBC') : null]
+    if (long && short) lines.push(`${name('A')}${o} = ${long}, ${o}${s.pointBC.trim() || 'D'} = ${short}`)
+  } else if (s.center === 'orthocenter') {
+    lines.push(`${o} is ${where}.`)
+  } else {
+    for (const m of centers.midsegmentsOf(s)) {
+      const side = `${name(m[0] as 'A')}${name(m[1] as 'A')}`
+      lines.push(`The midsegment is parallel to ${side} and half as long${t.sized ? `: ${length(t.sides[m] / 2)}` : ''}.`)
+    }
+  }
+  return { heading: 'Answer key', lines }
 }
 
 function polygonAnswer(s: SettingsById['regular-polygon']): ExampleDetails['answer'] {
@@ -370,6 +446,13 @@ function segmentAnswer(s: SettingsById['segment-addition']): ExampleDetails['ans
   return lines.length ? { heading: 'Answer key', lines } : null
 }
 
+function doubleLineAnswer(s: SettingsById['double-number-line']): ExampleDetails['answer'] {
+  const problem = doubleLine.readLines(s).lines.flatMap((l) => Object.values(l.problems)).find(Boolean)
+  if (problem) throw new Error(`The double number line example can’t be drawn as written: ${problem}`)
+  const lines = doubleLine.answerLines(s)
+  return lines.length ? { heading: 'Answer key', lines } : null
+}
+
 function barGraphAnswer(s: SettingsById['bar-graph']): ExampleDetails['answer'] {
   const read = barGraph.readGraph(s)
   const problem = read.problems.table ?? read.problems.from ?? read.problems.to ?? read.problems.step
@@ -511,14 +594,20 @@ function tableOfValuesAnswer(s: SettingsById['table-of-values']): ExampleDetails
 
 const GENERATORS: { [G in ExampleGeneratorId]: { definition: Definition<SettingsById[G]>; answer: Answer<SettingsById[G]> } } = {
   'coordinate-grid': { definition: definitionOf(grid), answer: gridAnswer },
+  'polar-graph': { definition: definitionOf(polar), answer: polarAnswer },
   'number-line': { definition: definitionOf(numberLine), answer: numberLineAnswer },
+  'double-number-line': { definition: definitionOf(doubleLine), answer: doubleLineAnswer },
   'triangle': { definition: definitionOf(triangle), answer: triangleAnswer },
+  'congruent-triangles': { definition: definitionOf(congruent), answer: (s) => ({ heading: 'Answer key', lines: pairAnswer(s) }) },
+  'triangle-centers': { definition: definitionOf(centers), answer: triangleCentersAnswer },
   'rectangle': { definition: definitionOf(rectangleFamily), answer: quadrilateralAnswer },
   'parallelogram': { definition: definitionOf(parallelogramFamily), answer: quadrilateralAnswer },
   'trapezoid': { definition: definitionOf(trapezoidFamily), answer: quadrilateralAnswer },
   'kite': { definition: definitionOf(kiteFamily), answer: quadrilateralAnswer },
   'regular-polygon': { definition: definitionOf(polygon), answer: polygonAnswer },
+  'similar-figures': { definition: definitionOf(similar), answer: (s) => ({ heading: 'Answer key', lines: similarLines(s) }) },
   'prism': { definition: definitionOf(solidSettings('prism')), answer: solidAnswer },
+  'unit-cubes': { definition: definitionOf(unitCubes), answer: (s) => ({ heading: 'Answer key', lines: unitCubesAnswer(s) }) },
   'cylinder': { definition: definitionOf(solidSettings('cylinder')), answer: solidAnswer },
   'pyramid': { definition: definitionOf(solidSettings('pyramid')), answer: solidAnswer },
   'cone': { definition: definitionOf(solidSettings('cone')), answer: solidAnswer },
@@ -539,8 +628,11 @@ const GENERATORS: { [G in ExampleGeneratorId]: { definition: Definition<Settings
   'pie-chart': { definition: definitionOf(pieChart), answer: pieChartAnswer },
   'mapping-diagram': { definition: definitionOf(mapping), answer: mappingAnswer },
   'table-of-values': { definition: definitionOf(tableOfValues), answer: tableOfValuesAnswer },
+  'tape-diagram': { definition: definitionOf(tapeDiagram), answer: () => null },
   'length-reading': { definition: lengthSettings, answer: (s) => ({ heading: 'Answer key', lines: lengthAnswer(s).split(' · ') }) },
+  'protractor': { definition: protractorSettings, answer: (s) => ({ heading: 'Answer key', lines: protractorAnswer(s).split(' · ') }) },
   'circle': { definition: definitionOf(circle), answer: circleAnswer },
+  'unit-circle': { definition: definitionOf(unitCircle), answer: unitCircleAnswer },
 }
 
 /** Whether a kept value has everything the example gives: a list's rows,
